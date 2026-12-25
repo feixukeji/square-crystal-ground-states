@@ -1,0 +1,29 @@
+[    0.0s] ==== alpha = 497/1000, kappa = 3/10
+[    0.4s] D system assembled
+[    0.4s] D: N* <= [1.1632 +/- 3.98e-5], S <= [0.64195 +/- 4.07e-6], delta <= [5.9018e-44 +/- 1.86e-49], l1 distance to exact solution <= [1.4636e-15 +/- 9.76e-22]
+[    0.5s] H_D(0) = [1.180340599 +/- 1.62e-11]  (theta_3^2 = [1.180340599 +/- 1.62e-11])
+[    0.7s] mass matrices built
+[    2.6s] system matrix built, size 196
+[    2.9s] ||(finite block)^-1||_1 <= [6.2486133 +/- 4.41e-8]
+[    2.9s] operator bounds: S <= [15.032 +/- 5.71e-5], delta <= [2.0323e-16 +/- 4.53e-22]
+[    2.9s] residual: finite [4.6707e-14 +/- 7.01e-20], tail [1.2917e-15 +/- 2.05e-20];  l1 distance to exact solution <= [4.1447e-13 +/- 1.13e-18]
+[    6.6s] [0, 60]: 38 node cells, 172 other cells, sqrt(F_e F_o) >= [0.33539 +/- 2.74e-6] |H_D|
+[    6.6s] tail F_e: sigma R >= [0.526004 +/- 4.32e-7], |Z''| <= [4.2451e-7 +/- 2.12e-12], kappa = [1.1716 +/- 2.72e-5]: F >= [0.61625 +/- 1.31e-6] (s-m)^2 for s >= 60.0
+[    6.6s] tail F_o: sigma R >= [0.0909386 +/- 3.66e-8], |Z''| <= [1.3087e-7 +/- 7.35e-13], kappa = [1.0000 +/- 3e-10]: F >= [0.090939 +/- 4.30e-7] (s-m)^2 for s >= 60.0
+[    6.6s] tail s >= 60: E_e >= [0.52600 +/- 3.39e-6], E_o >= [0.090939 +/- 4.30e-7], sup|R|+sup|Z'|/kD <= [0.0039834 +/- 3.93e-8]
+[    6.6s] alpha = 497/1000: F_e F_o >= (3/10)^2 H_D^2 certified
+[    6.6s] ==== alpha = 169/200, kappa = 3/10
+[    7.0s] D system assembled
+[    7.0s] D: N* <= [1.1632 +/- 3.98e-5], S <= [0.64195 +/- 4.07e-6], delta <= [5.9018e-44 +/- 1.86e-49], l1 distance to exact solution <= [4.3655e-14 +/- 3.69e-19]
+[    7.1s] H_D(0) = [1.180340599 +/- 1.72e-11]  (theta_3^2 = [1.180340599 +/- 1.62e-11])
+[    7.3s] mass matrices built
+[    9.1s] system matrix built, size 196
+[    9.4s] ||(finite block)^-1||_1 <= [6.2486133 +/- 4.41e-8]
+[    9.4s] operator bounds: S <= [15.032 +/- 5.71e-5], delta <= [2.0323e-16 +/- 4.53e-22]
+[    9.4s] residual: finite [3.1392e-14 +/- 4.59e-19], tail [9.1094e-16 +/- 2.28e-21];  l1 distance to exact solution <= [2.8263e-13 +/- 3.99e-18]
+[   17.5s] [0, 60]: 38 node cells, 312 other cells, sqrt(F_e F_o) >= [0.30025 +/- 2.64e-6] |H_D|
+[   17.5s] tail F_e: sigma R >= [0.331141 +/- 1.15e-7], |Z''| <= [3.8798e-7 +/- 6.31e-13], kappa = [1.1716 +/- 2.72e-5]: F >= [0.38796 +/- 4.52e-6] (s-m)^2 for s >= 60.0
+[   17.5s] tail F_o: sigma R >= [0.0297488 +/- 3.13e-8], |Z''| <= [1.1274e-7 +/- 4.38e-12], kappa = [1.0000 +/- 3e-10]: F >= [0.029749 +/- 2.88e-7] (s-m)^2 for s >= 60.0
+[   17.5s] tail s >= 60: E_e >= [0.33114 +/- 7.20e-7], E_o >= [0.029749 +/- 2.88e-7], sup|R|+sup|Z'|/kD <= [0.15761 +/- 1.90e-6]
+[   17.5s] alpha = 169/200: F_e F_o >= (3/10)^2 H_D^2 certified
+ALL CHECKS PASSED: kappa = 3/10 for alpha' in [497/1000, 169/200]

@@ -1,0 +1,1220 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+
+\theoremstyle{plain}
+\newtheorem{maintheorem}{Theorem}
+\renewcommand{\themaintheorem}{\Alph{maintheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Esq}{E_{\mathrm{sq}}}
+\newcommand{\esq}{e_{\mathrm{sq}}}
+\newcommand{\ETF}{E_{\mathrm{TF}}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\nTF}{n_{\mathrm{TF}}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\erf}{erf}
+\def\Xint#1{\mathchoice
+{\XXint\displaystyle\textstyle{#1}}%
+{\XXint\textstyle\scriptstyle{#1}}%
+{\XXint\scriptstyle\scriptscriptstyle{#1}}%
+{\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+\!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$}
+\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+\newcommand{\fint}{\Xint-}
+
+\title[Square crystals in two-component systems]{The staggered square lattice is the ground state of two-component vortex crystals and of bilayer Wigner crystals}
+\author{Xulei Sun}
+\address{Yale University}
+\email{xulei.sun@yale.edu}
+
+\begin{document}
+
+\begin{abstract}
+We study two minimisation problems in the plane: the two-component lowest Landau level energy, which describes rapidly rotating binary Bose--Einstein condensates, and the ground state of a classical bilayer Wigner crystal, two parallel layers of point charges in a neutralising background. We prove that in both problems two square lattices shifted by half a period are the unique minimisers among all periodic competitors, whatever the period lattice: for a ratio $\alpha$ of inter- to intra-component interaction in $[0.495,0.846]$, and for a layer distance $d$ in $[0.366,0.5]$ in units of the inverse square root of the density per layer. The results include unequal particle numbers, thermodynamic limits, local crystallisation of all states of almost minimal energy, and the leading-order energy and local structure of rotating two-component condensates in a harmonic trap. The energy is written as a sum of non-negative terms built from radial auxiliary functions, in the spirit of the linear programming bounds of Cohn--Elkies and Cohn--Kumar; the auxiliary functions are constructed by interpolation and their positivity is certified by interval arithmetic. The main inequalities and their equality cases have also been formalised in Lean, for $d\in[0.37,0.495]$ in the bilayer case.
+\end{abstract}
+
+\maketitle
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\section{Introduction}
+
+\subsection{Two-component rotating condensates}\label{ssec:introA}
+In a rapidly rotating Bose--Einstein condensate the wave function lies, to a good approximation, in the lowest Landau level (LLL), and it carries a dense lattice of vortices \cite{Ho,ABN,ABD}. For a mixture of two components this leads to the following problem. We identify $\R^2$ with $\C$ and measure lengths so that one flux quantum occupies unit area. The LLL consists of the functions $u(z)=f(z)e^{-\pi\abs z^2/2}$ with $f$ entire. Magnetic translations act by $(T_au)(z)=e^{i\pi a\times z}u(z-a)$, where $a\times z=\im(\bar az)$. Let $\Lambda\subset\C$ be a lattice whose cell has area $N\in\N$, and let $\chi\colon\Lambda\to\mathrm U(1)$ satisfy $\chi(\lambda)\chi(\mu)=e^{i\pi\lambda\times\mu}\chi(\lambda+\mu)$. The LLL on the torus $\C/\Lambda$ with boundary phases $\chi$ is
+\[
+\cH_\chi=\{u\in\mathrm{LLL}:\ T_\lambda u=\chi(\lambda)u\ \text{ for all }\lambda\in\Lambda\},
+\]
+a space of dimension $N$. The two components are $u_1\in\cH_{\chi_1}$ and $u_2\in\cH_{\chi_2}$, where the boundary phases may differ. Let $n_i=\fint\abs{u_i}^2$ be the average densities, $\fint$ denoting the average over a period cell, and let
+\begin{equation}\label{eq:Ealpha}
+E_\alpha(u_1,u_2)=\fint\Bigl(\abs{u_1}^4+\abs{u_2}^4+2\alpha\abs{u_1}^2\abs{u_2}^2\Bigr).
+\end{equation}
+The parameter $\alpha$ is the ratio of the inter-component to the intra-component coupling.
+
+Mueller and Ho \cite{MuellerHo} assumed that the two components form identical vortex lattices with one vortex per cell, displaced against each other, and minimised over the lattice shape and the displacement. They found that with increasing $\alpha$ interlaced triangular lattices give way to rhombic, then square, then rectangular ones; the square lattices are optimal for $\alpha$ between about $0.373$ and $0.926$. Interlaced square lattices were found in simulations of the Gross--Pitaevskii equations \cite{KTU,KTUreview} and observed experimentally \cite{Schweikhard}. Luo and Wei \cite{LuoWeiARMA,LuoWei} have proved the Mueller--Ho picture within this family of configurations. Our first theorem compares with all LLL states.
+
+\begin{definition}\label{def:squareA}
+A \emph{unit square lattice} is $\Gamma=\rho\Z[i]$ with $\abs\rho=1$; its \emph{deep hole} is $c_\Gamma=\rho(1+i)/2$. Let $\Theta_\Gamma$ be a normalised LLL state on $\C/\Gamma$, which has one simple zero in each cell. An \emph{interlaced square state} is a pair
+\[
+(p_1,p_2)=\bigl(c_1T_y\Theta_\Gamma,\ c_2T_{y+c_\Gamma}\Theta_\Gamma\bigr),\qquad y\in\C,\quad\abs{c_1}=\abs{c_2}=1 .
+\]
+\end{definition}
+The zeros of $p_1$ and $p_2$ form two square lattices shifted by half a period (Figure~\ref{fig:states}). Set
+\[
+\theta_3=\sum_{n\in\Z}e^{-\pi n^2}=\frac{\pi^{1/4}}{\Gamma(3/4)},\qquad \Esq(\alpha)=2\theta_3^2\Bigl(1+\frac{\alpha}{\sqrt2}\Bigr),
+\]
+which is the energy of an interlaced square state with $n_1=n_2=1$.
+
+\begin{maintheorem}\label{thm:A}
+Let $\alpha\in[0.495,0.846]$, let $\Lambda$ be a lattice of area $N\in\N$, let $\chi_1,\chi_2$ be boundary phases and $u_i\in\cH_{\chi_i}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{A:ineq} With $n_i=\fint\abs{u_i}^2$,
+\begin{equation}\label{eq:thmA}
+E_\alpha(u_1,u_2)\ \ge\ \Esq(\alpha)\,\frac{(n_1+n_2)^2}{4}+\kappa(\alpha)\,(n_1-n_2)^2,
+\end{equation}
+where $\kappa(\alpha)>0$ may be taken as the piecewise linear function with $\kappa(0.495)=0.3279$, $\kappa(0.5)=0.3247$, $\kappa(0.8)=0.1438$, $\kappa(0.846)=0.1151$.
+\item\label{A:eq} Equality holds if and only if $n_1=n_2=n$ and either $n=0$, or $(u_1,u_2)=\sqrt n\,(p_1,p_2)$ for an interlaced square state $(p_1,p_2)$ whose lattice $\Gamma$ contains $\Lambda$. In particular, $E_\alpha\ge\Esq(\alpha)$ for normalised components, with equality only for interlaced square states. The bound is attained: if $\Lambda$ is contained in a unit square lattice $\Gamma$, the two states of an interlaced square state belong to $\cH_{\chi_i}$ for suitable phases $\chi_i$.
+\item\label{A:tdl} For the square tori $\Lambda_N=\sqrt N\,\Z[i]$ and arbitrary boundary phases,
+\[
+\lim_{N\to\infty}\ \min_{n_1=n_2=1}E_\alpha(u_1,u_2)=\Esq(\alpha).
+\]
+\end{enumerate}
+\end{maintheorem}
+
+For general $\Lambda$ or $\chi_i$ the minimum is strictly larger than the bound, and \ref{A:tdl} shows that the excess vanishes on large tori.
+
+\subsection{Bilayer Wigner crystals}
+Consider two parallel planes at distance $d$, carrying point particles of equal charge which interact by the Coulomb potential, together with a uniform neutralising background on each plane. This model describes electrons in double layers, and, with screened interactions, colloids and dusty plasmas \cite{GoldoniPeeters,MessinaLoewen,SamajTrizac}. Let $\Lambda\subset\R^2$ be a lattice whose cell has area $A>0$, and let $X$ and $Y$ be the sets of particles of the two layers modulo $\Lambda$, with $n_1=\#X$ and $n_2=\#Y$. We take each background to have density one, so that neutrality means
+\[
+n_1+n_2=2A .
+\]
+The intra-layer and inter-layer potentials are $V(v)=1/\abs v$ and $W(v)=(\abs v^2+d^2)^{-1/2}$. The energy per cell, with $V_t(v)=e^{-t\abs v^2}V(v)$ and $W_t(v)=e^{-t(\abs v^2+d^2)}W(v)$, is
+\begin{equation}\label{eq:U}
+\begin{aligned}
+U(X,Y)=\lim_{t\downarrow0}\Bigl[&\frac12\sum_{x,x'\in X}\sideset{}{'}\sum_{\lambda\in\Lambda}V_t(x-x'+\lambda)+\frac12\sum_{y,y'\in Y}\sideset{}{'}\sum_{\lambda\in\Lambda}V_t(y-y'+\lambda)\\
+&+\sum_{x\in X,\,y\in Y}\sum_{\lambda\in\Lambda}W_t(x-y+\lambda)-A\int_{\R^2}(V_t+W_t)\Bigr],
+\end{aligned}
+\end{equation}
+where the primes omit the terms in which a particle meets itself. Particles of one layer are assumed distinct modulo $\Lambda$; otherwise $U=+\infty$.
+
+The ground states have been studied by comparing families of lattices. Five structures appear as $d$ increases; the third consists of two square lattices shifted by half a period, and in our units it is the most favourable among these families for $0.263<d<0.621$ \cite{GoldoniPeeters,SamajTrizac}. A \emph{staggered square configuration} is $X=x_0+\Gamma$, $Y=x_0+c_\Gamma+\Gamma$ with $\Gamma$ a unit square lattice containing $\Lambda$. Let $\esq(d)$ be its energy per unit area; for example $\esq(0.42)=-4.11709\ldots$.
+
+\begin{maintheorem}\label{thm:B}
+Let $d\in[0.366,0.5]$, let $\Lambda$ be a lattice of area $A>0$, and let $(X,Y)$ be a configuration with $n_1+n_2=2A$. Put $\eps=(n_1-n_2)/(n_1+n_2)$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item\label{B:ineq} $U(X,Y)\ge A\,\bigl[\esq(d)+\mu(d)\,\eps^2\bigr]$, where $\mu(d)\ge 0.85$.
+\item\label{B:eq} Equality holds if and only if $n_1=n_2$ and $(X,Y)$ is a staggered square configuration.
+\item\label{B:tdl} For the square tori $\Lambda_n=\sqrt n\,\Z^2$,
+\[
+\lim_{n\to\infty}\ \min_{n_1=n_2=n}\frac{U(X,Y)}{n}=\esq(d).
+\]
+\end{enumerate}
+\end{maintheorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.76]
+\begin{scope}
+\foreach \i in {0,...,3} {\draw[gray!45] (\i,0)--(\i,3); \draw[gray!45] (0,\i)--(3,\i);}
+\foreach \i in {0,...,3} \foreach \j in {0,...,3} \fill (\i,\j) circle (3pt);
+\foreach \i in {0,1,2} \foreach \j in {0,1,2} \draw[line width=0.8pt,fill=white] (\i+0.5,\j+0.5) circle (3.2pt);
+\node at (1.5,-0.8) {\small (a)};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+\draw[gray!60] (-0.3,0.0)--(3.3,0.0)--(4.3,1.0)--(0.7,1.0)--cycle;
+\draw[gray!60] (-0.3,1.9)--(3.3,1.9)--(4.3,2.9)--(0.7,2.9)--cycle;
+\foreach \i in {0,1,2} \foreach \j in {0,1} {\fill ({\i*1.2+\j*0.45+0.2},{\j*0.45+0.2}) circle (3pt);}
+\foreach \i in {0,1,2} \foreach \j in {0,1} {\draw[line width=0.8pt,fill=white] ({\i*1.2+\j*0.45+0.82},{\j*0.45+2.33}) circle (3.2pt);}
+\draw[<->,gray] (4.6,0.5)--(4.6,2.4) node[midway,right] {\small $d$};
+\node at (1.9,-0.8) {\small (b)};
+\end{scope}
+\begin{scope}[xshift=13.3cm,yshift=0.3cm]
+% alpha axis
+\draw[-{Stealth}] (0,2.3)--(6.4,2.3) node[right] {\small $\alpha$};
+\draw[line width=3pt] (2.97,2.3)--(5.076,2.3);
+\foreach \x/\l in {0/0,2.238/0.373,5.556/0.926} {\draw (\x,2.18)--(\x,2.42); \node[above] at (\x,2.42) {\scriptsize \l};}
+\node[below] at (2.97,2.2) {\scriptsize 0.495};
+\node[below] at (5.076,2.2) {\scriptsize 0.846};
+% d axis
+\draw[-{Stealth}] (0,0.5)--(6.4,0.5) node[right] {\small $d$};
+\draw[line width=3pt] (2.928,0.5)--(4.0,0.5);
+\foreach \x/\l in {0/0,2.104/0.263,4.968/0.621} {\draw (\x,0.38)--(\x,0.62); \node[above] at (\x,0.62) {\scriptsize \l};}
+\node[below] at (2.928,0.4) {\scriptsize 0.366};
+\node[below] at (4.0,0.4) {\scriptsize 0.5};
+\node at (3.0,-1.1) {\small (c)};
+\end{scope}
+\end{tikzpicture}
+\caption{(a) The common pattern of the ground states, seen from above: two square lattices shifted by half a period (vortices of the two components, or particles of the two layers). (b) The same arrangement as a bilayer. (c) Parameter ranges. The thin ticks bound the intervals on which this pattern is optimal among the lattice configurations considered in \cite{MuellerHo,LuoWei} and \cite{SamajTrizac}; the thick segments are the intervals of Theorems~\ref{thm:A} and~\ref{thm:B}.}
+\label{fig:states}
+\end{figure}
+
+\subsection{States of almost minimal energy, and trapped condensates}
+Theorems~\ref{thm:A} and~\ref{thm:B} identify the ground states. The next theorem says that every state whose energy is close to the minimum looks like an interlaced square state almost everywhere. For $x\in\C$ and $r,\delta>0$ we call $(u_1,u_2)$ \emph{$(r,\delta)$-square at $x$} if there is an interlaced square state $(p_1,p_2)$ with $\norm{T_{-x}u_i-p_i}_{C^1(B_r(0))}\le\delta$ for $i=1,2$. A particle $x$ of one layer is \emph{$(R,\delta)$-square} if there is a unit square lattice $\Gamma$ such that, inside the disc $B_R(x)$, the particles of its layer are in one-to-one correspondence with the points of $x+\Gamma$, and those of the other layer with the points of $x+c_\Gamma+\Gamma$, up to errors at most $\delta$ (Definition~\ref{def:goodB}).
+
+\begin{maintheorem}\label{thm:C}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Let $\alpha\in[0.495,0.846]$ and $r,\delta>0$. There is $C=C(r,\delta)$ such that for all $\Lambda$, $\chi_i$ and normalised $u_i\in\cH_{\chi_i}$, the set of $x\in\C/\Lambda$ at which $(u_1,u_2)$ is not $(r,\delta)$-square has area at most $C\,\bigl(E_\alpha(u_1,u_2)-\Esq(\alpha)\bigr)\abs\Lambda$.
+\item Let $d\in[0.366,0.5]$, $R>0$ and $\delta\in(0,\frac14)$. There is $C=C(R,\delta)$ such that for all $\Lambda$ and all configurations with $n_1+n_2=2A$, the number of particles modulo $\Lambda$ which are not $(R,\delta)$-square is at most $C\,\bigl(U(X,Y)-A\,\esq(d)\bigr)$.
+\end{enumerate}
+\end{maintheorem}
+The estimates are uniform in the system size. Orientation and position of the square lattice may vary from place to place.
+
+Finally, consider a condensate in the plane, without periodicity, confined by the effective harmonic potential $\omega\abs x^2$ which remains when the rotation frequency is close to the trap frequency. For $u_1,u_2\in\mathrm{LLL}\cap L^2(\C)$ let
+\begin{equation}\label{eq:trapF}
+F(u_1,u_2)=\int_{\C}\omega\abs x^2\bigl(\abs{u_1}^2+\abs{u_2}^2\bigr)+g\bigl(\abs{u_1}^4+\abs{u_2}^4+2\alpha\abs{u_1u_2}^2\bigr),\qquad \omega,g>0,
+\end{equation}
+with total mass $\int(\abs{u_1}^2+\abs{u_2}^2)=M$. Put
+\begin{equation}\label{eq:TFdata}
+R^4=\frac{g\,\Esq(\alpha)M}{\pi\omega},\qquad \nTF(x)=\frac{2M}{\pi R^2}\Bigl(1-\frac{\abs x^2}{R^2}\Bigr)_+,\qquad \ETF=\frac23\,\omega MR^2 .
+\end{equation}
+The radius $R$ of the cloud is measured in units of the vortex spacing, so $R^2$ is of the order of the number of vortices.
+
+\begin{maintheorem}\label{thm:D}
+Let $\alpha\in[0.495,0.846]$. There are constants $C$ and $R_0$, independent of $\omega$, $g$ and $M$, such that the following holds for $R\ge R_0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $(1-C/R)\,\ETF\le\inf F\le(1+C/R)\,\ETF$, the upper bound being attained within $\int\abs{u_1}^2=\int\abs{u_2}^2=M/2$.
+\end{enumerate}
+Let now $C_0>0$ and let $(u_1,u_2)$ satisfy $F(u_1,u_2)\le(1+C_0/R)\ETF$.
+\begin{enumerate}[label=\textup{(\roman*)},resume]
+\item For every $\varphi\in C_c^2(\R^2)$ and $i=1,2$,
+\[
+\int\varphi(y)\,\frac{R^2}{M}\abs{u_i(Ry)}^2\dd y=\frac1\pi\int\varphi(y)(1-\abs y^2)_+\dd y+O(R^{-1/2}).
+\]
+\item For $r,\delta>0$ let $B$ be the set of $x$ with $\abs x<R$ at which $\bigl(u_1,u_2\bigr)/\sqrt{\nTF(x)/2}$ is not $(r,\delta)$-square. Then $\int_B\nTF^2\le C'R^{-1}\int\nTF^2$, where $C'$ depends only on $r$, $\delta$ and $C_0$.
+\end{enumerate}
+\end{maintheorem}
+Thus the leading-order energy is a Thomas--Fermi energy whose coefficient is $\Esq(\alpha)$, and at almost every place inside the cloud the two components form interlaced square vortex lattices with local density $\nTF/2$ each.
+
+\subsection{Method}
+All lower bounds come from identities which express the energy as a constant plus a sum of non-negative terms. In the LLL problem the energy is a quadratic form in the Fourier coefficients of the densities $\abs{u_i}^2$. Besides these, the states satisfy a Poisson type identity which relates the coefficients of $\abs{u_1}^2$, $\abs{u_2}^2$ at a frequency $\xi$ to those of the mixed product $u_1\bar u_2$. Adding to the energy a suitable combination of these identities, built from a pair of radial functions $(\varphi,m)$ with $\hat\varphi=-\varphi$, gives
+\[
+E_\alpha=\frac12\sum_{\xi}\Bigl[\lambda_-(\xi)\abs{A_1+A_2}^2+\lambda_+(\xi)\abs{A_1-A_2}^2\Bigr]+\sum_\zeta m(\zeta)\abs{A_{12}(\zeta)}^2 ,
+\]
+where $A_i$, $A_{12}$ are normalised Fourier coefficients and $\lambda_\pm$ are explicit in $\varphi$ and $m$ (Proposition~\ref{prop:identityA}). If $\lambda_\pm\ge0$ and $m\ge0$, the energy is bounded below by the zero mode $\xi=0$. For the bilayer the same role is played by Ewald summation and two radial minorants of the potentials $V$ and $W$.
+
+The bound is sharp only if $\lambda_-$, $\lambda_+$ and $m$ vanish at all frequencies which the square state occupies. These are the squared lengths $\abs\xi^2$ in the sets of even sums of two squares, odd sums of two squares, and numbers $(a+\frac12)^2+(b+\frac12)^2$, respectively. This is the familiar contact condition of linear programming bounds for sphere packing and energy minimisation \cite{CohnElkies,CohnKumar}. Here each of these sets lies in a few residue classes, so we may require double zeros on whole arithmetic progressions, and the progressions are sparse enough for the resulting interpolation problem to be solved by a contraction argument: we look for each auxiliary function as a Gaussian times a band-limited function, plus Fourier transforms of functions of the same form, and solve for the coefficients in $\ell^1$ (Section~\ref{sec:construction}). The non-negativity of the solution is then checked by interval arithmetic.
+
+The equality cases rest on a rigidity statement. If the Fourier coefficients of $\abs u^2$ vanish at all frequencies with $\abs\xi^2\notin\Z$, then $u$ is a square vortex lattice. On a torus this follows from a finite Heisenberg group (Lemma~\ref{lem:rigidity}). In the whole plane, without any periodicity, it follows from the invariance of the product of two ambiguity functions under a symplectic Fourier transform (Theorem~\ref{thm:planar}). The planar version gives Theorem~\ref{thm:C} by a compactness argument.
+
+\subsection{Further results}
+Section~\ref{sec:further} contains the following. Interlaced square states remain the exact ground states, in a range of inter-component couplings, when the two intra-component couplings differ by a factor of at most three (Theorem~\ref{thm:unequalg}), which in particular covers a range of unequal particle numbers and rules out phase separation at small polarisation (Corollary~\ref{cor:polar}); they also give the leading order in the trap with unequal couplings. The staggered square configuration is the ground state of screened (Yukawa) bilayers in a region of layer distances and screening lengths (Theorem~\ref{thm:yukawa}). For the quantum many-body model with contact interactions in the LLL, the ground state energy per flux quantum is $\frac g2\Esq(\alpha)\nu^2$ to leading order in the filling factor $\nu$, uniformly in the system size (Theorem~\ref{thm:manybody}).
+
+\subsection{Relation to earlier work}
+The linear programming method for packing and energy problems goes back to Delsarte and, in Euclidean space, to Cohn and Elkies \cite{CohnElkies} and Cohn and Kumar \cite{CohnKumar}. It led to the solution of the sphere packing problem and of universal optimality in dimensions $8$ and $24$ \cite{Viazovska,CKMRV24,CKMRV}. In the plane, proofs of the universal optimality of the triangular lattice were announced in recent preprints \cite{OpenAIUO,OpenAIatomic}; see also \cite{HardinTenpas} for configurations with a small number of points per period, and \cite{PetracheSerfaty} for the passage from completely monotone to Coulomb interactions. Linear programming bounds for systems with several species use matrix-valued positivity, as in \cite{deLaat}; the identity above with unequal couplings is of this type. What is specific to the present paper is that the auxiliary functions have two different sets of contact points, one for the sum and one for the difference of the components, coupled through a third; that they are obtained by the perturbative interpolation scheme of Section~\ref{sec:construction}, which is related in spirit to interpolation results for sparse sets \cite{KNS}; and that the equality cases and stability follow from the rigidity statements just described.
+
+For one-component LLL states the minimising lattice is triangular \cite{Abrikosov,Montgomery,ABN}, and several recent works study the comparison with arbitrary states and the rigidity of the Abrikosov lattice \cite{Cheng,Yu,DFS1,DFS2,DFS3}; the Thomas--Fermi limit of rotating condensates with a coefficient defined by a thermodynamic limit is proved in \cite{NguyenRougerie}, and the stability of the Abrikosov lattice is studied in \cite{GST}. For two components, the comparisons we know of are within lattice classes \cite{MuellerHo,LuoWeiARMA,LuoWei}, or rest on numerical simulation \cite{KTU,KTUreview,Kuopanportti} or reduced models \cite{AftalionMasonWei}. For bilayer Wigner crystals the phase diagram was determined by comparing lattice structures and by numerical simulation \cite{GoldoniPeeters,SamajTrizacEPL,SamajTrizac,Antlanger}, and similarly for Yukawa bilayers \cite{MessinaLoewen,TravenecSamaj}. Rigorous crystallisation results in the plane for a single species include \cite{Theil,BeterminDeLucaPetrache} and, for the one-layer Wigner crystal, the recent preprint \cite{MuratovSimon}; see \cite{BlancLewin} for a survey. We are not aware of an earlier proof that a two-component or bilayer crystal is optimal among all configurations.
+
+\subsection{Computer assistance and formal verification}\label{ssec:verification}
+The non-negativity of the auxiliary functions is proved with ball arithmetic \cite{Arb}. The programs and their input data (certificates) accompany this paper, together with a Lean 4 development \cite{Lean4,mathlib} which proves the main inequalities and equality cases from the definitions, including its own numerical checks. Table~\ref{tab:status} records how each result is established; Appendix~\ref{app:files} gives the correspondence with files and declarations.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.50\textwidth}p{0.22\textwidth}p{0.20\textwidth}@{}}
+\toprule
+Result & Interval arithmetic & Lean \\
+\midrule
+Theorem~\ref{thm:A}\ref{A:ineq},\,\ref{A:eq}, and attainment & $\alpha\in[0.495,0.846]$ & same range \\
+Theorem~\ref{thm:B}\ref{B:ineq},\,\ref{B:eq} & $d\in[0.366,0.5]$ & $d\in[0.37,0.495]$ \\
+Thermodynamic limits, Theorems~\ref{thm:C} and~\ref{thm:D} & uses the certificates & -- \\
+Unequal couplings, screened bilayers, many-body bound & further certificates & -- \\
+Rigidity (Sections~\ref{sec:proofA} and~\ref{sec:planar}) & not needed & torus version \\
+\bottomrule
+\end{tabular}
+\caption{How the results are established. All other steps are proved in the text.}
+\label{tab:status}
+\end{table}
+
+\subsection{Notation}
+We write $a\cdot b=\re(\bar ab)$ and $a\times b=\im(\bar ab)$. The Fourier transform is $\hat f(\xi)=\int_{\R^2}f(x)e^{-2\pi i\xi\cdot x}\dd x$. Radial functions are often written as functions of $s=\abs x^2$. The distance from $s$ to a set $\cN\subset\R$ is $\dist(s,\cN)$.
+
+\section{The lowest Landau level on a torus}\label{sec:LLL}
+We collect the facts on magnetic translations which we use. In this section $\Lambda$ has area $N\in\N$ and $\ip uv=\fint\bar uv$.
+
+One checks directly that $T_a$ preserves the LLL, that $\abs{T_au(z)}=\abs{u(z-a)}$ and that $T_aT_b=e^{i\pi a\times b}T_{a+b}$. Since $\lambda\times\mu\in N\Z$ for $\lambda,\mu\in\Lambda$, the operators $T_\lambda$ commute, and $\cH_\chi$ is $N$-dimensional. The dual lattice is $\Lambda^*=\{\xi:\xi\cdot\lambda\in\Z\ \forall\lambda\in\Lambda\}=\frac iN\Lambda$. For $\xi\in\C$ put $U_\xi=T_{i\xi}$. Then
+\begin{equation}\label{eq:Weyl}
+U_\xi U_\eta=e^{2\pi i\,\xi\times\eta}\,U_\eta U_\xi,\qquad U_\xi^*=U_{-\xi},
+\end{equation}
+and $U_\xi$ maps $\cH_\chi$ onto $\cH_{\chi'}$ with $\chi'(\lambda)=\chi(\lambda)e^{2\pi i\xi\cdot\lambda}$. In particular it preserves $\cH_\chi$ for $\xi\in\Lambda^*$.
+
+\begin{lemma}\label{lem:toeplitz}
+Let $u\in\cH_\chi$ and $v\in\cH_{\chi'}$ with $\chi'=\chi e^{2\pi i\xi\cdot}$. Then $\fint u\bar v\,e^{-2\pi i\xi\cdot x}=e^{-\pi\abs\xi^2/2}\ip v{U_\xi u}$.
+\end{lemma}
+\begin{proof}
+The orthogonal projection $P$ onto the holomorphic functions in $L^2(e^{-\pi\abs z^2})$ has the kernel $e^{\pi z\bar w}$, so $P(\bar zg)=g'/\pi$ and hence $P(e^{c\bar z}g)=g(z+c/\pi)$ for entire $g$. Since $e^{2\pi ik\cdot x}=e^{\pi i(\bar kz+k\bar z)}$, this gives for $u=fe^{-\pi\abs z^2/2}$ that the LLL projection of $e^{2\pi ik\cdot x}u$ equals $e^{\pi i\bar kz-\pi\abs k^2}f(z+ik)e^{-\pi\abs z^2/2}=e^{-\pi\abs k^2/2}T_{-ik}u$. Take $k=-\xi$. The same kernel gives the projection onto $\cH_{\chi'}$ of functions with boundary phases $\chi'$, and $e^{-2\pi i\xi\cdot x}u$ has these phases. Pairing with $v$ proves the claim.
+\end{proof}
+
+For $u_i\in\cH_{\chi_i}$ and $\xi\in\Lambda^*$ let $A_i(\xi)=\ip{u_i}{U_\xi u_i}$. By Lemma~\ref{lem:toeplitz} the Fourier coefficients of the $\Lambda$-periodic density $\rho_i=\abs{u_i}^2$ are $e^{-\pi\abs\xi^2/2}A_i(\xi)$. Note that $A_i(0)=n_i$. By Parseval,
+\begin{equation}\label{eq:parseval}
+\fint\rho_i\rho_j=\sum_{\xi\in\Lambda^*}w(\xi)\,A_i(\xi)\overline{A_j(\xi)},\qquad w(\xi)=e^{-\pi\abs\xi^2}.
+\end{equation}
+
+Let $G=\Lambda^*/N\Lambda^*$, a group with $N^2$ elements. Note that $N\Lambda^*=i\Lambda$, so $U_\xi$ acts on $\cH_\chi$ as a scalar for $\xi\in N\Lambda^*$, and the form $(\xi,\eta)\mapsto\xi\times\eta$ mod $1$ is a non-degenerate pairing of $G$ with itself.
+
+\begin{lemma}\label{lem:heis}
+For $a,b,c,d\in\cH_\chi$,
+\begin{equation}\label{eq:completeness}
+\sum_{\xi\in G}\ip a{U_\xi b}\overline{\ip c{U_\xi d}}=N\ip ac\ip db .
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $\eta\notin N\Lambda^*$ there is $\xi\in\Lambda^*$ with $\xi\times\eta\notin\Z$; conjugating by $U_\xi$ multiplies $U_\eta$ by a phase different from $1$, so $\Tr U_\eta=0$. Hence the $N^2$ operators $U_\xi$, $\xi$ running through representatives of $G$, are orthogonal in the Hilbert--Schmidt inner product, with squared norm $N$. They form a basis of the operators on $\cH_\chi$, and \eqref{eq:completeness} is Parseval's identity for this basis.
+\end{proof}
+
+Now let $u_1\in\cH_{\chi_1}$, $u_2\in\cH_{\chi_2}$, choose $\kappa_0$ with $e^{2\pi i\kappa_0\cdot\lambda}=\chi_2(\lambda)/\chi_1(\lambda)$, and for $\zeta\in\Lambda^*+\kappa_0$ let $A_{12}(\zeta)=\ip{u_2}{U_\zeta u_1}$. The modulus $\abs{A_{12}}$ is $N\Lambda^*$-periodic.
+
+\begin{lemma}\label{lem:mixed}
+For every radial Schwartz function $F$ on $\R^2$,
+\begin{equation}\label{eq:P}
+\sum_{\xi\in\Lambda^*}F(\xi)A_1(\xi)\overline{A_2(\xi)}=\sum_{\zeta\in\Lambda^*+\kappa_0}\hat F(\zeta)\,\abs{A_{12}(\zeta)}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:completeness} on $\cH_{\chi_2}$ with $a=b=U_\zeta u_1$ and $c=d=u_2$, and use $U_\zeta^*U_\xi U_\zeta=e^{2\pi i\xi\times\zeta}U_\xi$. The result is
+\[
+N\abs{A_{12}(\zeta)}^2=\sum_{\xi\in G}e^{2\pi i\xi\times\zeta}A_1(\xi)\overline{A_2(\xi)},
+\]
+and the summand is well defined on $G$. Fourier inversion on $G$ gives
+\[
+A_1(\xi)\overline{A_2(\xi)}=\frac1N\sum_{\eta\in G}\abs{A_{12}(\kappa_0+\eta)}^2e^{-2\pi i\xi\times(\kappa_0+\eta)} .
+\]
+Insert this into the left side of \eqref{eq:P}. Since $\xi\times\zeta=\xi\cdot(-i\zeta)$, the Poisson summation formula on $\Lambda^*$ gives $\sum_{\xi\in\Lambda^*}F(\xi)e^{2\pi i\xi\cdot i\zeta}=N\sum_{\mu\in N\Lambda^*}\hat F(\zeta+\mu)$, because $\hat F$ is radial and $i\Lambda=N\Lambda^*$. This gives the right side.
+\end{proof}
+The case $u_1=u_2=u$ reads $\sum F\abs A^2=\sum\hat F\abs A^2$: the function $\abs{A}^2$ is its own symplectic Fourier transform.
+
+\section{The energy identities}\label{sec:identities}
+
+\subsection{Two-component LLL}
+\begin{proposition}\label{prop:identityA}
+Let $\varphi,m$ be real radial Schwartz functions with $\hat\varphi=-\varphi$, and put
+\[
+\lambda_-=(1+\alpha)w-\frac{\varphi+\hat m}{2},\qquad\lambda_+=(1-\alpha)w-\frac{\varphi-\hat m}{2}.
+\]
+Then for all $u_i\in\cH_{\chi_i}$,
+\begin{equation}\label{eq:identityA}
+E_\alpha(u_1,u_2)=\frac12\sum_{\xi\in\Lambda^*}\Bigl[\lambda_-(\xi)\abs{A_1+A_2}^2+\lambda_+(\xi)\abs{A_1-A_2}^2\Bigr]+\sum_{\zeta\in\Lambda^*+\kappa_0}m(\zeta)\abs{A_{12}(\zeta)}^2 .
+\end{equation}
+\end{proposition}
+\begin{proof}
+By \eqref{eq:parseval}, and since $\fint\rho_1\rho_2$ is real,
+$E_\alpha=\frac12\sum w\bigl[(1+\alpha)\abs{A_1+A_2}^2+(1-\alpha)\abs{A_1-A_2}^2\bigr]$. Substituting $(1\pm\alpha)w$ by $\lambda_\mp$ leaves
+\[
+\frac12\sum_{\Lambda^*}\varphi\,\bigl(\abs{A_1}^2+\abs{A_2}^2\bigr)+\sum_{\Lambda^*}\hat m\,\re A_1\overline{A_2}
+\]
+besides the first sum in \eqref{eq:identityA}. By Lemma~\ref{lem:mixed} with $u_1=u_2=u_i$ we have $\sum\varphi\abs{A_i}^2=\sum\hat\varphi\abs{A_i}^2=-\sum\varphi\abs{A_i}^2$, so this vanishes. By Lemma~\ref{lem:mixed}, $\sum\hat m A_1\overline{A_2}=\sum m\abs{A_{12}}^2$.
+\end{proof}
+The zero mode contributes $\frac12\lambda_-(0)(n_1+n_2)^2+\frac12\lambda_+(0)(n_1-n_2)^2$. Hence $\lambda_\pm\ge0$ and $m\ge0$ imply
+\begin{equation}\label{eq:lowerA}
+E_\alpha\ge\frac{\lambda_-(0)}{2}(n_1+n_2)^2+\frac{\lambda_+(0)}2(n_1-n_2)^2 .
+\end{equation}
+
+\subsection{Bilayer: Ewald summation}
+Split $1/r=\int_0^\infty(\pi\tau)^{-1/2}e^{-\tau r^2}\dd\tau$ at $\tau=\pi$: let $V=V_L+V_S$, where $V_L$ is the integral over $(0,\pi)$, and let $W=W_L+W_S$ be the same splitting with $r^2=\abs v^2+d^2$. Then $V_L(0)=2$, $\int V_S=2$, and for $\kappa\ne0$
+\[
+\hat V_L(\kappa)=\int_1^\infty t^{-1/2}e^{-\pi\abs\kappa^2t}\dd t,\qquad
+\hat W_L(\kappa)=\int_1^\infty t^{-1/2}e^{-\pi\abs\kappa^2t-\pi d^2/t}\dd t .
+\]
+Write $S_X(k)=\sum_{x\in X}e^{-2\pi ik\cdot x}$, $S_Y$ similarly, and $\delta=(n_1-n_2)/2$.
+
+\begin{lemma}\label{lem:ewald}
+The limit \eqref{eq:U} exists and equals
+\begin{equation}\label{eq:ewald}
+\begin{aligned}
+U={}&\frac12\sum_{X,X,\Lambda}{}'\,V_S+\frac12\sum_{Y,Y,\Lambda}{}'\,V_S+\sum_{X,Y,\Lambda}W_S+\frac1{2A}\sum_{k\in\Lambda^*\setminus0}\Bigl[\hat V_L\bigl(\abs{S_X}^2+\abs{S_Y}^2\bigr)+2\hat W_L\re S_X\overline{S_Y}\Bigr]\\
+&-2A-A\Bigl(\int V_S+\int W_S\Bigr)+\frac{\delta^2}{A}\,\Delta_0 ,
+\end{aligned}
+\end{equation}
+where $\Delta_0=\lim_{\kappa\to0}(\hat V_L-\hat W_L)(\kappa)=2\pi d\erf(\sqrt\pi d)-2+2e^{-\pi d^2}$.
+\end{lemma}
+\begin{proof}
+For $t>0$ we have $V_t(v)=\int_t^\infty(\pi(\tau-t))^{-1/2}e^{-\tau\abs v^2}\dd\tau$; split at $\tau=\pi$ into $V^L_t+V^S_t$, and similarly for $W_t$. The short-range parts converge to $V_S,W_S$ with uniform Gaussian bounds. To the long-range parts apply Poisson summation, $\sum_{\lambda}g(v+\lambda)=A^{-1}\sum_{k\in\Lambda^*}\hat g(k)e^{2\pi ik\cdot v}$. The terms with $k\ne0$ converge by dominated convergence. The terms with $k=0$, together with the background, are
+\[
+\frac{\hat V^L_t(0)(n_1^2+n_2^2)+2\hat W^L_t(0)n_1n_2}{2A}-A\bigl(\hat V^L_t(0)+\hat W^L_t(0)\bigr)-A\int(V^S_t+W^S_t).
+\]
+Since $n_1=A+\delta$ and $n_2=A-\delta$, the first two terms equal $\frac{\delta^2}{A}(\hat V^L_t(0)-\hat W^L_t(0))$, which has a finite limit $\frac{\delta^2}A\Delta_0$. The removed self-interaction is $\frac12(n_1+n_2)V^L_t(0)\to2A$. The formula for $\Delta_0$ is an elementary integral.
+\end{proof}
+
+\begin{proposition}\label{prop:identityB}
+Let $f,h$ be radial functions on $\R^2\setminus0$ such that $f-V_L$ and $h-W_L$ are Schwartz functions, and let $q_1=V-f$, $q_2=W-h$, $\mu_\pm=\hat f\pm\hat h$, $\mu_-(0)=\lim_{k\to0}\mu_-(k)$, $S_\pm=S_X\pm S_Y$. Then
+\begin{equation}\label{eq:identityB}
+\begin{aligned}
+U={}&-A\bigl(f(0)+\hat q_1(0)+\hat q_2(0)\bigr)+\frac12\sum_{X,X,\Lambda}{}'\,q_1+\frac12\sum_{Y,Y,\Lambda}{}'\,q_1+\sum_{X,Y,\Lambda}q_2\\
+&+\frac1{4A}\Bigl[\mu_-(0)\abs{S_-(0)}^2+\sum_{k\in\Lambda^*\setminus0}\bigl(\mu_+\abs{S_+}^2+\mu_-\abs{S_-}^2\bigr)\Bigr].
+\end{aligned}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Put $f_1=f-V_L$ and $h_1=h-W_L$, so that $V_S=q_1+f_1$ and $W_S=q_2+h_1$. Insert this into \eqref{eq:ewald} and apply Poisson summation to the sums of $f_1$ and $h_1$:
+\[
+\tfrac12\sum_{X,X,\Lambda}{}'f_1=\frac1{2A}\sum_{\Lambda^*}\hat f_1\abs{S_X}^2-\frac{n_1}2f_1(0),\qquad\sum_{X,Y,\Lambda}h_1=\frac1A\sum_{\Lambda^*}\hat h_1\,S_X\overline{S_Y},
+\]
+and similarly for $Y$. For $k\ne0$ they combine with $\hat V_L$, $\hat W_L$ to $\hat f,\hat h$. The terms with $k=0$ equal $A(\hat f_1(0)+\hat h_1(0))+\frac{\delta^2}{A}(\hat f_1(0)-\hat h_1(0))$. It remains to use $\hat f_1(0)-\int V_S=-\hat q_1(0)$, its analogue for $h_1$, $f_1(0)+V_L(0)=f(0)$, $\hat f_1(0)-\hat h_1(0)+\Delta_0=\mu_-(0)$, $S_-(0)=2\delta$, and $f\bigl(\abs a^2+\abs b^2\bigr)+2h\re a\bar b=\frac{f+h}2\abs{a+b}^2+\frac{f-h}2\abs{a-b}^2$.
+\end{proof}
+Consequently, if $q_1,q_2\ge0$ and $\mu_\pm\ge0$, then
+\begin{equation}\label{eq:lowerB}
+U\ge -A\bigl(f(0)+\hat q_1(0)+\hat q_2(0)\bigr)+\frac{\mu_-(0)}{4A}(n_1-n_2)^2,
+\end{equation}
+and the last term equals $A\mu_-(0)\eps^2$.
+
+\subsection{Contact sets and the value of the bounds}
+Define the following sets of positive numbers:
+\begin{align*}
+\cN_e&=\{n: n\bmod 8\in\{0,2,4\}\},\qquad\cN_o=\{n: n\equiv1\bmod4\},\\
+\cN_h&=\bigl\{n: n\bmod18\in\{\tfrac12,\tfrac52,\tfrac92,\tfrac{13}2,\tfrac{17}2,\tfrac{25}2,\tfrac{29}2\}\bigr\},\\
+\cN_1&=\{n: n\bmod 8\in\{0,1,2,4,5\},\ n\bmod9\notin\{3,6\}\},\\
+\cN_+&=\{n: n\bmod 8\in\{0,2,4\},\ n\bmod9\notin\{3,6\}\},\qquad\cN_2=\cN_h,\quad\cN_-=\cN_o.
+\end{align*}
+In the first, fourth and fifth the letter $n$ denotes a positive integer, in the others a positive number in the indicated class.
+
+\begin{lemma}\label{lem:covering}
+Every even (odd) positive sum of two squares lies in $\cN_e$ (in $\cN_o$); every positive sum of two squares lies in $\cN_1$, and the even ones in $\cN_+$; every number $(a+\frac12)^2+(b+\frac12)^2$ with $a,b\in\Z$ lies in $\cN_h$.
+\end{lemma}
+\begin{proof}
+A sum of two squares is not congruent to $3,6,7$ modulo $8$; an odd one is $1$ modulo $4$; and an integer congruent to $3$ or $6$ modulo $9$ is divisible by $3$ exactly once, hence is not a sum of two squares. Finally $(a+\frac12)^2+(b+\frac12)^2=\frac12+2j$ where $j=\frac{a(a+1)}2+\frac{b(b+1)}2$ and $4j+1=(a+b+1)^2+(a-b)^2$. Hence $j\bmod 9\notin\{5,8\}$, since these would give $4j+1\equiv3,6$. This is the list defining $\cN_h$.
+\end{proof}
+
+\begin{lemma}\label{lem:values}
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Suppose that in Proposition~\ref{prop:identityA} the function $\lambda_-$ vanishes where $\abs\xi^2\in\cN_e$, $\lambda_+$ where $\abs\xi^2\in\cN_o$, and $m$ where $\abs\zeta^2\in\cN_h$. Then $2\lambda_-(0)=\Esq(\alpha)$.
+\item Suppose that in Proposition~\ref{prop:identityB} the function $q_1$ vanishes where $\abs v^2\in\cN_1$, $q_2$ where $\abs v^2\in\cN_2$, and $\mu_+$, $\mu_-$ where $\abs k^2\in\cN_+$, $\cN_-$. Then $-(f(0)+\hat q_1(0)+\hat q_2(0))=\esq(d)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Take $\Gamma=\Z[i]$ and $p_1=\Theta_\Gamma$, $p_2=T_{c_\Gamma}\Theta_\Gamma$ on the torus $\C/2\Z[i]$. Then $\abs{A_1}$ is the indicator of $\Z[i]\subset\Lambda^*$, because $\abs{p_1}^2$ is $\Z[i]$-periodic and $p_1$ is an eigenfunction of $U_\xi$, $\xi\in\Z[i]$; and $A_2(\xi)=e^{-2\pi i\xi\cdot c_\Gamma}A_1(\xi)=(-1)^{\abs\xi^2}A_1(\xi)$. The mixed identity in the proof of Lemma~\ref{lem:mixed} shows that $\abs{A_{12}}$ is supported on $c_\Gamma+\Z[i]$. So in \eqref{eq:identityA} every term with $\xi\ne0$ or with $\zeta$ arbitrary vanishes, and $E_\alpha(p_1,p_2)=2\lambda_-(0)$. On the other hand, by \eqref{eq:parseval},
+\[
+E_\alpha(p_1,p_2)=\sum_{\xi\in\Z^2}e^{-\pi\abs\xi^2}\bigl(2+2\alpha(-1)^{\abs\xi^2}\bigr)=2\theta_3^2+2\alpha\theta_4^2,
+\]
+with $\theta_4=\sum(-1)^ne^{-\pi n^2}=2^{-1/4}\theta_3$.
+
+(ii) For the staggered square configuration with $\Lambda=\Z^2$, $X=\{0\}$, $Y=\{c_\Gamma\}$, we have $A=1$, $S_X=1$ and $S_Y(k)=(-1)^{\abs k^2}$, so $S_+$ vanishes at odd and $S_-$ at even $\abs k^2$, including $k=0$. All terms in \eqref{eq:identityB} after the first vanish by Lemma~\ref{lem:covering}.
+\end{proof}
+
+\subsection{The auxiliary functions}\label{ssec:auxstatements}
+It remains to find functions with the required signs and zeros. The next two statements are proved in Section~\ref{sec:construction}; their proofs are computer assisted.
+
+\begin{proposition}\label{prop:auxA}
+There is $c>0$ such that for every $\alpha\in[0.495,0.846]$ there are real radial Schwartz functions $\varphi,m$ with $\hat\varphi=-\varphi$ for which, with $s=\abs\xi^2$ and $\beta(s)=e^{-2\pi s/5}$,
+\begin{gather*}
+\lambda_-(\xi)\ge c\,\beta(s)\min\{1,\dist(s,\cN_e)^2\},\qquad\lambda_+(\xi)\ge c\,\beta(s)\min\{1,\dist(s,\cN_o)^2\},\\
+m(\xi)\ge c\,\beta(s)\min\{1,\dist(s,\cN_h)^2\},
+\end{gather*}
+$\lambda_-,\lambda_+,m$ vanish on the respective sets, and $\lambda_+(0)\ge2\kappa(\alpha)$ with $\kappa$ as in Theorem~\ref{thm:A}.
+\end{proposition}
+
+\begin{proposition}\label{prop:auxB}
+There are $c>0$ and $\theta_x,\theta_y>0$ such that for every $d\in[0.366,0.5]$ there are $f,h$ as in Proposition~\ref{prop:identityB} for which
+\begin{gather*}
+q_i(v)\ge c\,e^{-\pi\theta_x\abs v^2}\min\{1,\dist(\abs v^2,\cN_i)^2\}\qquad(i=1,2,\ v\ne0),\\
+\mu_\pm(k)\ge c\,e^{-\pi\theta_y\abs k^2}\min\{1,\dist(\abs k^2,\cN_\pm)^2\}\qquad(k\ne0),
+\end{gather*}
+$q_i$ and $\mu_\pm$ vanish on the respective sets, and $\mu_-(0)\ge 0.85$.
+\end{proposition}
+In Proposition~\ref{prop:auxB} the sets $\cN_i,\cN_\pm$ do not contain $0$, so $q_1,q_2,\mu_+,\mu_-$ are bounded below near the origin.
+
+\section{Construction of the auxiliary functions}\label{sec:construction}
+Each auxiliary function will be a Gaussian times a band-limited function, plus Fourier transforms of functions of this form. Throughout, $s=\abs x^2$.
+
+\subsection{Fourier pairs}
+Let $\theta,\theta',\tau>0$ with
+\begin{equation}\label{eq:gap}
+\frac{\theta}{\theta^2+\tau^2}>\theta' .
+\end{equation}
+For a finite complex measure $\nu$ on $[0,\tau]$ let $p(s)=\re\int e^{\pi its}\dd\nu(t)$ and
+\[
+(Kp)(s)=\re\int\lambda(t)\,e^{\pi iz(t)s}\dd\nu(t),\qquad\lambda(t)=\frac1{\theta-it},\quad z(t)=-\frac1{t+i\theta}-i\theta' .
+\]
+The notation $Kp$ is slightly abusive, as $K$ acts on the measure $\nu$ and depends on $\theta,\theta'$.
+
+\begin{lemma}\label{lem:pair}
+The functions $e^{-\pi\theta\abs x^2}p(\abs x^2)$ and $e^{-\pi\theta'\abs x^2}Kp(\abs x^2)$ are Schwartz functions on $\R^2$, and the second is the Fourier transform of the first.
+\end{lemma}
+\begin{proof}
+The Fourier transform of $e^{-\pi(\theta-it)\abs x^2}$ is $(\theta-it)^{-1}e^{-\pi\abs\xi^2/(\theta-it)}$, and $-1/(\theta-it)=iz(t)-\theta'$. Integrate against $\nu$ and take real parts. Since $\im z(t)=\theta/(t^2+\theta^2)-\theta'$ is bounded below by a positive number on $[0,\tau]$ by \eqref{eq:gap}, $Kp$ and its derivatives decay exponentially.
+\end{proof}
+
+Condition \eqref{eq:gap} is a form of the uncertainty principle: $\tau$, which will be twice the density of the interpolation nodes, can only be close to $1$ on one side if it is small on the other.
+
+\subsection{Band-limited functions with prescribed values and derivatives}
+Fix an integer period $P$ and a set $R\subset[0,P)$ of $k$ residues, and let
+\[
+\Pi(s)=\prod_{r\in R}\Bigl(2\sin\frac{\pi(s-r)}{P}\Bigr)^2=\sum_{\abs l\le k}p_le^{\pi it_ls},\qquad t_l=\frac{2l}P,\quad\tau=t_k=\frac{2k}P .
+\]
+The zeros of $\Pi$ are double and form $Z=R+P\Z$. For $n\in Z$ write $\Pi(n+u)=\omega_nu^2(1+\gamma_nu+O(u^2))$; the numbers $\omega_n>0$ and $\gamma_n$ depend only on the class of $n$ modulo $P$. Let $\cN=Z\cap(0,\infty)$ be the set of \emph{nodes}, and fix a finite set $\cN^0\subset Z\cap(-\infty,0]$. For a list $a=(C;(c_n,d_n)_{n\in\cN^0\cup\cN})$ with $\sum(\abs{c_n}+\abs{d_n})<\infty$ put
+\[
+p_a(s)=\Pi(s)\Bigl[C+\sum_n\frac{c_n}{(s-n)^2}+\frac{d_n}{s-n}\Bigr].
+\]
+
+\begin{lemma}\label{lem:bandlimited}
+We have $p_a(s)=\re\int_{[0,\tau]}e^{\pi its}\dd\nu_a(t)$, where $\nu_a$ has atoms $p_0C$ at $0$ and $2p_lC$ at $t_l$ $(1\le l\le k)$, and on $(t_{j-1},t_j)$ has the density
+\[
+2\pi\sum_ne^{-\pi itn}\sum_{l\ge j}\bigl(-\pi c_n(t_l-t)+id_n\bigr)p_le^{\pi it_ln}.
+\]
+Moreover $p_a(n)=\omega_nc_n$ and $p_a'(n)=\omega_n(d_n+\gamma_nc_n)$ for $n\in\cN^0\cup\cN$.
+\end{lemma}
+\begin{proof}
+Since $n$ is a double zero, $\sum_lp_le^{\pi it_ln}=0=\sum_lp_lt_le^{\pi it_ln}$. Hence
+\begin{align*}
+\frac{\Pi(s)}{s-n}&=\sum_lp_le^{\pi it_ln}\,\pi i\int_0^{t_l}e^{\pi it(s-n)}\dd t,\\
+\frac{\Pi(s)}{(s-n)^2}&=-\pi^2\sum_lp_le^{\pi it_ln}\int_0^{t_l}(t_l-t)e^{\pi it(s-n)}\dd t .
+\end{align*}
+The terms $l$ and $-l$ are complex conjugates, and interchanging the sum with the integral gives the formula for the density. The statements about $p_a(n)$ and $p_a'(n)$ follow from the expansion of $\Pi$ at $n$.
+\end{proof}
+
+\subsection{The interpolation problems}
+We use several such families, called blocks. Block $b$ has its own $P_b$, $R_b$, nodes $\cN_b$, dampings $\theta_b,\theta_b'$ and coefficient list; we write $p_b$ for the corresponding function and $Kp_b$ for the function built from $\nu_{b}$ with $\theta_b,\theta_b'$. The unknown sign functions have the form
+\begin{equation}\label{eq:Fa}
+F_a=g_a+\sigma_ap_a+\sum_bC_{ab}\,Kp_b,
+\end{equation}
+where $g_a$ is an explicit target, $\sigma_a=\pm1$ and $C_{ab}$ are constants, and we require
+\begin{equation}\label{eq:interp}
+F_a(n)=F_a'(n)=0\quad(n\in\cN_a),\qquad F_a\ge0 \text{ on }[0,\infty).
+\end{equation}
+
+\subsubsection*{Lowest Landau level}
+There are three blocks $e,o,h$, with $\theta_b=\theta'_b=\theta$:
+\[
+\begin{array}{c@{\qquad}c@{\qquad}l@{\qquad}c@{\qquad}c}
+\toprule
+b&P_b&R_b&\tau_b&\text{nodes}\\
+\midrule
+e&8&\{0,2,4\}&3/4&\cN_e\\
+o&4&\{1\}&1/2&\cN_o\\
+h&18&\{\frac12,\frac52,\frac92,\frac{13}2,\frac{17}2,\frac{25}2,\frac{29}2\}&7/9&\cN_h\\
+\bottomrule
+\end{array}
+\]
+Let
+\begin{align*}
+F_e&=g_e-p_e-Kp_h+\tfrac12K(p_e+p_o),&g_e&=2(1+\alpha)e^{-\pi(1-\theta)s},\\
+F_o&=g_o-p_o+Kp_h+\tfrac12K(p_e+p_o),&g_o&=2(1-\alpha)e^{-\pi(1-\theta)s},\\
+F_h&=p_h+\tfrac12K(p_e-p_o).
+\end{align*}
+Put $a_0=\tfrac12e^{-\pi\theta s}(p_e+p_o)$, $\varphi=a_0-\hat a_0$, and let $m$ be the Fourier transform of $\tfrac12e^{-\pi\theta s}(p_e-p_o)+(e^{-\pi\theta s}p_h)^{\wedge}$. Then $\hat\varphi=-\varphi$, and Lemma~\ref{lem:pair} gives
+\begin{equation}\label{eq:lambdaF}
+\lambda_-=\tfrac12e^{-\pi\theta s}F_e,\qquad\lambda_+=\tfrac12e^{-\pi\theta s}F_o,\qquad m=e^{-\pi\theta s}F_h .
+\end{equation}
+
+\subsubsection*{Bilayer}
+There are four blocks:
+\[
+\begin{array}{c@{\qquad}c@{\qquad}l@{\qquad}c@{\qquad}c@{\qquad}c}
+\toprule
+b&P_b&R_b&\tau_b&\text{nodes}&(\theta_b,\theta'_b)\\
+\midrule
+1&72&\text{35 classes, as in }\cN_1&35/36&\cN_1&(\theta_x,\theta_y)\\
+2&18&\text{as for }h&7/9&\cN_2&(\theta_x,\theta_y)\\
++&72&\text{21 classes, as in }\cN_+&7/12&\cN_+&(\theta_y,\theta_x)\\
+-&4&\{1\}&1/2&\cN_-&(\theta_y,\theta_x)\\
+\bottomrule
+\end{array}
+\]
+With $V_S(s)=\int_1^\infty t^{-1/2}e^{-\pi st}\dd t$ and $\hat V_L$, $\hat W_L$ as functions of $s$, let
+\begin{align*}
+F_1&=g_1-p_1-\tfrac12K(p_++p_-),&g_1&=e^{\pi\theta_xs}V_S(s),\\
+F_2&=g_2-p_2-\tfrac12K(p_+-p_-),&g_2&=e^{\pi\theta_xs}V_S(s+d^2),\\
+F_+&=g_++p_++K(p_1+p_2),&g_+&=e^{\pi\theta_ys}(\hat V_L+\hat W_L),\\
+F_-&=g_-+p_-+K(p_1-p_2),&g_-&=e^{\pi\theta_ys}(\hat V_L-\hat W_L),
+\end{align*}
+and set
+\begin{align*}
+f&=V_L+e^{-\pi\theta_x\abs x^2}p_1+\Bigl[\tfrac12e^{-\pi\theta_y\abs k^2}(p_++p_-)\Bigr]^{\vee},\\
+h&=W_L+e^{-\pi\theta_x\abs x^2}p_2+\Bigl[\tfrac12e^{-\pi\theta_y\abs k^2}(p_+-p_-)\Bigr]^{\vee}.
+\end{align*}
+By Lemma~\ref{lem:pair},
+\begin{equation}\label{eq:qF}
+q_i=e^{-\pi\theta_x\abs x^2}F_i(\abs x^2)\quad(i=1,2),\qquad\mu_\pm=e^{-\pi\theta_y\abs k^2}F_\pm(\abs k^2).
+\end{equation}
+Condition \eqref{eq:gap} is needed for $(\theta_x,\theta_y)$ with $\tau_1,\tau_2$ and for $(\theta_y,\theta_x)$ with $\tau_+,\tau_-$. It holds for the two choices $(\theta_x,\theta_y)=(\frac9{20},\frac7{25})$ and $(\frac3{10},\frac3{20})$ which we use.
+
+\subsection{Solving the interpolation system}
+For a function $g$ near a node $n$ of block $a$ define the normalised jet
+\[
+J_ng=\Bigl(\frac{g(n)}{\omega_n},\ \frac{g'(n)-\gamma_ng(n)}{\omega_n}\Bigr).
+\]
+By Lemma~\ref{lem:bandlimited}, $J_np_a=(c_n,d_n)$. We prescribe in each block the constant $C$ and the pairs $(c_n,d_n)$ with $n\in\cN^0_b$, and treat $x=\bigl((c_n,d_n)_{n\in\cN_b}\bigr)_b$ as the unknown, in $X=\bigoplus_b\ell^1(\cN_b\times\{c,d\})$. The equations \eqref{eq:interp} at the nodes become
+\begin{equation}\label{eq:system}
+(I+\mathsf M)x=r,
+\end{equation}
+where $\mathsf Mx$ has the components $\sigma_a\sum_bC_{ab}J_n(Kp_b)$ computed from $x$ alone, and $r$ collects the jets of $-\sigma_ag_a$ and of the prescribed terms. The entries of $\mathsf M$ decay exponentially in the row index $n$, so $\mathsf M$ is a compact operator on $X$. Split $X=X_F\oplus X_T$ according to $n\le M$ or $n>M$.
+
+\begin{lemma}\label{lem:finiteblock}
+Let $S\ge\norm{\mathsf M}$, let $\eta$ bound the norm of the rows $n>M$ of $\mathsf M$, and let $N_*$ bound the norm of the inverse of the $X_F\to X_F$ block of $I+\mathsf M$. If $\eta(1+N_*S)<\frac12$, then $I+\mathsf M$ is invertible, and $(I+\mathsf M)e=\rho$ implies
+\[
+\norm{e_T}\le u_T=\frac{\norm{\rho_T}+\eta N_*\norm{\rho_F}}{1-\eta-\eta N_*S},\qquad\norm{e_F}\le N_*(\norm{\rho_F}+Su_T).
+\]
+\end{lemma}
+\begin{proof}
+The rows of $X_T$ give $\norm{e_T}\le\norm{\rho_T}+\eta(\norm{e_F}+\norm{e_T})$, and the rows of $X_F$ give $\norm{e_F}\le N_*(\norm{\rho_F}+S\norm{e_T})$. Combining them yields the two bounds, hence injectivity. Since $\mathsf M$ is compact, $I+\mathsf M$ is then surjective.
+\end{proof}
+
+\subsection{Certificates and proof of Propositions~\ref{prop:auxA} and~\ref{prop:auxB}}
+A \emph{certificate} is a data file containing $\theta_b,\theta'_b$, the number $M$, the blocks, the prescribed data (rational numbers), and reference values $\tilde x$ for the unknowns with $n\le M$ (binary floating point numbers, read exactly). Nothing in it is trusted. The program does the following in ball arithmetic.
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item It encloses the entries of $\mathsf M$ with $n\le M$, computing the integrals which define $Kp_b$ by Gauss--Legendre quadrature with a proved error bound, inverts the finite block, bounds $S$ and $\eta$, and checks the condition of Lemma~\ref{lem:finiteblock}.
+\item It bounds the residual $r-(I+\mathsf M)\tilde x$ (with $\tilde x=0$ for $n>M$), and concludes that the exact solution $x$ of \eqref{eq:system} satisfies $\norm{x-\tilde x}_{X}\le\Delta$.
+\item Using $\tilde x$ and $\Delta$, it proves that each $F_a$ satisfies $F_a(s)\ge c_a\min\{1,\dist(s,\cN_a)^2\}$ on $[0,\infty)$ with $c_a>0$.
+\end{enumerate}
+The details are in Appendix~\ref{app:certification}. For the bilayer the matrix $\mathsf M$ does not depend on $d$, and $r$ depends analytically on $d^2$. The range of $d$ is covered by $12$ intervals; on each the targets are expanded to order $8$ around the midpoint in $d^2$, with rigorous remainders, so that (1)--(3) hold uniformly on the interval.
+
+Table~\ref{tab:certdata} lists the certificates. The sizes of the finite blocks are about $200$ (LLL) and $400$ (bilayer); the certified bounds are $N_*\le7$, $S\le18$, $\eta\le10^{-15}$, $\Delta\le10^{-9}$ for the LLL and $N_*\le430$, $S\le760$, $\eta\le10^{-20}$, $\Delta\le10^{-9}$ for the bilayer.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+problem & parameters & dampings & $M$\\
+\midrule
+LLL & $\alpha=\frac12,\ \frac45$ & $\theta=\frac25$ & $96$\\
+LLL & $\alpha=0.495,\ 0.846$ & $\theta=\frac3{10}$ & $96$\\
+bilayer & $d\in[0.37,0.495]$, $8$ intervals & $(\theta_x,\theta_y)=(\frac9{20},\frac7{25})$ & $140$\\
+bilayer & $d\in[0.366,0.37]\cup[0.495,0.5]$, $4$ intervals & $(\theta_x,\theta_y)=(\frac3{10},\frac3{20})$ & $140$\\
+\bottomrule
+\end{tabular}
+\caption{Certificates used for Propositions~\ref{prop:auxA} and~\ref{prop:auxB}.}
+\label{tab:certdata}
+\end{table}
+
+\begin{proof}[Proof of Proposition~\ref{prop:auxA}]
+For $\alpha\in\{0.495,0.5,0.8,0.846\}$ the certified solutions give, by \eqref{eq:lambdaF}, functions $\varphi,m$ with all the properties stated; the factor $e^{-\pi\theta s}$ is at least $\beta(s)$. The values $\lambda_+(0)=F_o(0)/2$ are enclosed by the program, and are at least $0.6558$, $0.6494$, $0.2876$, $0.2302$. For intermediate $\alpha$ take convex combinations of $\varphi$ and $m$ from the two neighbouring values. The conditions $\hat\varphi=-\varphi$ and $\lambda_\pm,m\ge0$ are preserved, since $\lambda_\pm$ are affine in $(\alpha,\varphi,m)$, and so are the zero sets and lower bounds.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:auxB}]
+Apply (1)--(3) on the $12$ intervals and use \eqref{eq:qF}. Finally $\mu_-(0)=F_-(0)=\Delta_0+H(0)$, where $\Delta_0$ is as in Lemma~\ref{lem:ewald} and $H=F_--g_-$; the program bounds this from below on each interval. The smallest value is $0.859$, on $[0.366,0.368]$, and the bounds increase to $1.44$ on $[0.4975,0.5]$.
+\end{proof}
+Lemma~\ref{lem:values} shows that $F_e(0)=\Esq(\alpha)$. The programs compute $F_e(0)$ and the bilayer energy independently from the solution and from the lattice sums, and check that the enclosures overlap.
+
+\section{Rigidity on a torus and proof of Theorem~\ref{thm:A}}\label{sec:proofA}
+
+\begin{lemma}\label{lem:rigidity}
+Let $u\in\cH_\chi(\Lambda)$ with $\fint\abs u^2=1$, and suppose that $\ip u{U_\xi u}\ne0$ with $\xi\in\Lambda^*$ implies $\abs\xi^2\in\Z$. Then there is a unit square lattice $M$ with $N\Lambda^*\subset M\subset\Lambda^*$ such that $\abs{\ip u{U_\xi u}}=1$ for $\xi\in M$ and $0$ for $\xi\in\Lambda^*\setminus M$.
+\end{lemma}
+\begin{proof}
+Let $g(\xi)=\abs{\ip u{U_\xi u}}^2$, a function on $G=\Lambda^*/N\Lambda^*$ with $0\le g\le1=g(0)$. Lemma~\ref{lem:heis} with $a=b=c=d=u$ gives $\sum_Gg=N$, and the identity in the proof of Lemma~\ref{lem:mixed} with $u_1=u_2=u$ gives
+\begin{equation}\label{eq:selfdual}
+g(\zeta)=\frac1N\sum_{\xi\in G}g(\xi)e^{2\pi i\xi\times\zeta}.
+\end{equation}
+
+\emph{Step 1.} Let $S\subset\Lambda^*$ be the lattice generated by $N\Lambda^*$ and the support of $g$, and let $S^\times=\{\eta:\eta\times S\subset\Z\}$. If $\zeta\in S^\times$, the phases in \eqref{eq:selfdual} are trivial on the support of $g$. Hence $g(\zeta)=1$, and $g(\zeta'+\zeta)=g(\zeta')$ for all $\zeta'$. In particular $S^\times\subset S$. (Note that $S^\times\subset\Lambda^*$ because $S\supset N\Lambda^*=i\Lambda$.) In the plane, $S^\times=S/\abs S$, where $\abs S$ is the covolume. A lattice contains $S/\abs S$ only if $m=1/\abs S$ is an integer. So $S$ has covolume $1/m$, $S^\times=mS$, $g$ is $1$ on $mS$ and $mS$-periodic, and $mS/N\Lambda^*$ has $N/m$ elements.
+
+\emph{Step 2.} Since $g=1$ on $mS$ and $g$ is $mS$-periodic, we have $\abs{mv}^2\in\Z$ for $v\in S$, and $\abs{\xi+mv}^2\in\Z$ for $\xi$ in the support. Hence $2m\,\xi\cdot v\in\Z$ for $\xi\in\supp g$, $v\in S$, and also for $\xi\in mS$. By linearity $2m\,x\cdot y\in\Z$ for all $x,y\in S$. Thus $2m$ times the Gram matrix of a basis of $S$ is an integer matrix, positive definite, of determinant $4$. By reduction of binary forms there is a basis $(a,b)$ with $\abs{xa+yb}^2$ equal to $(x^2+4y^2)/(2m)$ or to $(x^2+y^2)/m$.
+
+In the first case $\abs{ma}^2=m/2\in\Z$ shows that $m$ is even, and $\abs{xa+yb}^2\in\Z$ forces $x$ to be even. So the support of $g$ generates a proper subgroup of $S/mS$, contradicting the definition of $S$. Hence we are in the second case, and $g(xa+yb)\ne0$ implies $x^2+y^2\equiv0\pmod m$. If $m$ were even, this would give $x\equiv y\pmod2$, and if a prime $p\equiv3\pmod4$ divided $m$, it would give $p\mid x,y$; both contradict the definition of $S$. So $m$ is odd and there is $j$ with $j^2\equiv-1\pmod m$. In the coordinates $X=x+jy$, $Y=x-jy$ of $(\Z/m)^2$ we have $x^2+y^2\equiv XY$, and the form $\xi\times\xi'$ is a unit multiple of $(XY'-YX')/m$.
+
+\emph{Step 3.} For $\zeta\in mS$ the vector $u$ is an eigenvector of $U_\zeta$. The joint eigenspace containing $u$ has dimension $N/\abs{mS/N\Lambda^*}=m$, since $\Tr U_\zeta=0$ unless $\zeta\in N\Lambda^*$. It is invariant under $U_\xi$, $\xi\in S$, and the same trace property shows that the operators on it given by representatives of $S/mS$ are orthogonal; being $m^2$ in number, they act irreducibly, as the Heisenberg representation of $S/mS$. We may identify it with $\ell^2(\Z/m)$ so that $U_{(X,Y)}$ is, up to a phase, $f\mapsto e^{2\pi ic Yt/m}f(t-X)$ with a unit $c$. Then $g(X,Y)=\abs{\sum_t\overline{f(t)}f(t-X)e^{2\pi icYt/m}}^2$. By Step 2 this vanishes unless $XY\equiv0$, that is, unless $Y$ is a multiple of $m/(m,X)$. Therefore the function $t\mapsto\overline{f(t)}f(t-X)$ has period $(m,X)$, hence
+\begin{equation}\label{eq:shiftinv}
+\overline{f(t+a)}f(t+a-X)=\overline{f(t)}f(t-X)\qquad\text{for all }a\in\langle X\rangle .
+\end{equation}
+Let $B=\supp f$. If $s,t\in B$ and $X=t-s$, then \eqref{eq:shiftinv} shows $t+\langle t-s\rangle\subset B$. So $B$ contains with $s,t$ all of $s+\Z(t-s)$. Since $m$ is odd, such a set is a coset of a subgroup: assuming $0\in B$, we get $(s+t)/2\in B$ and hence $s+t\in B$. So $B=t_0+d\Z/m\Z$ for a divisor $d$ of $m$; put $n=m/d$. Applying \eqref{eq:shiftinv} with $X=d$ shows that $\abs{f(t)f(t-d)}$ is constant on $B$. Then $\abs f$ has period $2d$ on $B$, and as $n$ is odd, $\abs f=n^{-1/2}$ on $B$. Now \eqref{eq:shiftinv} says that $f(t-d)/f(t)$ is constant on $B$, so $f(t_0+jd)=c_0\,e^{2\pi ikj/n}$ for some $k$. It follows that $g(X,Y)=1$ if $d\mid X$ and $n\mid Y$, and $0$ otherwise.
+
+\emph{Step 4.} The set $M=\{\xi\in S:\ d\mid X,\ n\mid Y\}$ is a lattice with $mS\subset M\subset S$ and $[M:mS]=nd=m$, so its covolume is $m^2\cdot\frac1m\cdot\frac1m=1$. We have shown that $g$ is the indicator of $M$. Then $\abs\xi^2\in\Z$ on $M$, and an integral lattice of covolume one is a unit square lattice.
+\end{proof}
+
+\begin{corollary}\label{cor:rigid-state}
+Under the hypotheses of Lemma~\ref{lem:rigidity} we have $\Lambda\subset\Gamma:=M$, and $u=c\,T_y\Theta_\Gamma$ with $\abs c=1$ and $y\in\C$.
+\end{corollary}
+\begin{proof}
+$N\Lambda^*=i\Lambda$ and $iM=M$, so $\Lambda\subset M$. Since $\abs{\ip u{U_\xi u}}=1=\norm u^2$, $u$ is an eigenfunction of $T_{i\xi}$ for every $\xi\in M$, that is, of $T_\gamma$ for every $\gamma\in\Gamma$. Hence $u$ belongs to a space $\cH_{\chi'}(\Gamma)$, which is one-dimensional and spanned by a magnetic translate of $\Theta_\Gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+\ref{A:ineq} Take $\varphi,m$ from Proposition~\ref{prop:auxA} in the identity \eqref{eq:identityA}. Then \eqref{eq:lowerA} holds, $\lambda_-(0)=\Esq(\alpha)/2$ by Lemma~\ref{lem:values}, and $\lambda_+(0)/2\ge\kappa(\alpha)$.
+
+\ref{A:eq} Suppose that equality holds. Then all terms of \eqref{eq:identityA} with $\xi\ne0$ vanish. By the sign properties, for $\xi\ne0$ we have $A_1+A_2=0$ unless $\abs\xi^2\in\cN_e$, and $A_1-A_2=0$ unless $\abs\xi^2\in\cN_o$. These sets are disjoint and consist of integers. Hence $A_1,A_2$ vanish unless $\abs\xi^2\in\Z$, and
+\begin{equation}\label{eq:alternate}
+A_2(\xi)=(-1)^{\abs\xi^2}A_1(\xi)\qquad(\xi\ne0).
+\end{equation}
+If $n_1>0=n_2$, then $A_2=0$, so $A_1(\xi)=0$ for $\xi\ne0$; but $\abs{A_1(\xi)}=n_1$ for $\xi\in N\Lambda^*$. So $n_1$ and $n_2$ both vanish or are both positive. In the second case apply Lemma~\ref{lem:rigidity} to $u_i/\sqrt{n_i}$ and obtain unit square lattices $M_i\supset N\Lambda^*$ with $\abs{A_i}=n_i1_{M_i}$. By \eqref{eq:alternate}, $n_11_{M_1}=n_21_{M_2}$ away from $0$, so $n_1=n_2=n$ and $M_1=M_2=\Gamma$. By Corollary~\ref{cor:rigid-state}, $u_1=\sqrt n\,c_1T_{y_1}\Theta_\Gamma$ and $u_2=\sqrt n\,c_2T_{y_2}\Theta_\Gamma$. For $\xi\in\Gamma$ this gives $A_2(\xi)=e^{-2\pi i\xi\cdot(y_2-y_1)}A_1(\xi)$, and \eqref{eq:alternate} applied to the two generators of $\Gamma$ yields $y_2-y_1\in c_\Gamma+\Gamma$. Conversely, an interlaced square state multiplied by $\sqrt n$ has $E_\alpha=n^2\Esq(\alpha)$ by Lemma~\ref{lem:values}.
+
+\ref{A:tdl} The lower bound is part \ref{A:ineq}. For the upper bound let $N\in\N$, $L=\lfloor\sqrt N\rfloor$, $r_0=N-L^2$, $h=\lfloor\sqrt{2L-r_0}\rfloor$, $a=L+h$, $b=L-h+2$, and $r=N-ab$. Then $r=r_0+h^2-2L-2h\in[-4h,-2h]$, so $r=O(N^{1/4})$. The matrix $B=\left(\begin{smallmatrix}a&-r\\1&b\end{smallmatrix}\right)$ has determinant $N$ and $B/\sqrt N\to I$. Hence $\Gamma_N=\sqrt N\,B^{-1}\Z^2$ is a lattice of covolume one which contains $\sqrt N\,\Z^2$ and converges to $\Z^2$. Take for $u_1,u_2$ magnetic translates of the one-flux state on $\C/\Gamma_N$, chosen to have the prescribed boundary phases on $\Lambda_N$. The phases determine the translations modulo $N^{-1/2}\Z^2$, so the relative translation can be taken within $O(N^{-1/2})$ of the centre of the cell of $\Gamma_N$. The energy of such a pair is a lattice sum depending continuously on the lattice and on the relative translation, and it tends to $\Esq(\alpha)$.
+\end{proof}
+
+\begin{remark}\label{rem:stability}
+The identity \eqref{eq:identityA} and Proposition~\ref{prop:auxA} give a quantitative form of \ref{A:ineq}: there is $c>0$, independent of $\alpha$, $\Lambda$, $\chi_i$ and $u_i$, such that the difference of the two sides of \eqref{eq:thmA} is at least
+\[
+c\sum_{\xi\in\Lambda^*\setminus0}e^{-2\pi\abs\xi^2/5}\Bigl[\min\{1,\dist(\abs\xi^2,\cN_e)^2\}\abs{A_1+A_2}^2+\min\{1,\dist(\abs\xi^2,\cN_o)^2\}\abs{A_1-A_2}^2\Bigr].
+\]
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:B}}\label{sec:proofB}
+
+\begin{lemma}\label{lem:geometry}
+Let $\tilde X,\tilde Y\subset\R^2$ be non-empty sets, periodic under a lattice, such that $\abs{x-x'}^2\in\Z$ for $x,x'$ both in $\tilde X$ or both in $\tilde Y$, and $\abs{x-y}^2\in\frac12+2\Z$ for $x\in\tilde X$, $y\in\tilde Y$. Then each of $\tilde X,\tilde Y$ has density at most $1$. If $\tilde X$ has density $1$, then $\tilde X=x_0+\Gamma$ for a unit square lattice $\Gamma$, and $\tilde Y\subset x_0+c_\Gamma+\Gamma$.
+\end{lemma}
+\begin{proof}
+Let $x_0\in\tilde X$, $V=\tilde X-x_0$, and let $L$ be the group generated by $V$. Since $2u\cdot v=\abs u^2+\abs v^2-\abs{u-v}^2\in\Z$ for $u,v\in V$, the norm $\abs v^2$ is an integer on $L$. So $L$ is an integral lattice, and it has rank two by periodicity. An integral binary form has discriminant $4\,\mathrm{covol}(L)^2\in\{3\}\cup[4,\infty)$. Hence either $L$ is the triangular lattice with minimal norm one, of covolume $\sqrt3/2$, or $\mathrm{covol}(L)\ge1$. In the second case the density of $V\subset L$ is at most $1$.
+
+In the first case choose $y\in\tilde Y$ and put $w=y-x_0$. For $v\in V$ we have $\abs w^2,\abs{v-w}^2\in\frac12+2\Z$, so $2v\cdot w\equiv\abs v^2\pmod2$. Thus $v\mapsto2v\cdot w$ mod $2$ is a homomorphism $L\to\Z/2$ which agrees with $\abs v^2$ mod $2$ on $V$. Now $\abs v^2$ mod $2$ depends only on $v$ mod $2L$, and on the classes $0,e_1,e_2,e_1+e_2$ it takes the values $0,1,1,1$. A homomorphism takes the values $0,\beta_1,\beta_2,\beta_1+\beta_2$, which agree with these on at most three classes. So $V$ lies in three classes of $L/2L$, and its density is at most $\frac34\cdot\frac2{\sqrt3}<1$.
+
+This proves the first claim, for $\tilde Y$ by symmetry. If the density of $\tilde X$ is $1$, we are in the second case with $\mathrm{covol}(L)=1$ and $V=L=:\Gamma$, an integral lattice of covolume one, hence a unit square lattice. For an orthonormal basis $(e_1,e_2)$ of $\Gamma$ the congruence $2e_i\cdot w\equiv1$ gives $e_i\cdot w\in\frac12+\Z$, that is, $w\in c_\Gamma+\Gamma$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+\ref{B:ineq} Take $f,h$ from Proposition~\ref{prop:auxB} in \eqref{eq:identityB}. Then \eqref{eq:lowerB} holds, and Lemma~\ref{lem:values} identifies the constant as $A\,\esq(d)$. Put $\mu(d)=\mu_-(0)$.
+
+\ref{B:eq} In the case of equality all non-negative terms in \eqref{eq:identityB} vanish apart from the zero mode. In particular $q_1(x-x'+\lambda)=0$ for particles of the same layer, excluding $x=x'$, $\lambda=0$, and $q_2(x-y+\lambda)=0$ for particles of different layers. So the periodic sets $\tilde X=X+\Lambda$ and $\tilde Y=Y+\Lambda$ satisfy $\abs{x-x'}^2\in\cN_1\cup\{0\}\subset\Z$ and $\abs{x-y}^2\in\cN_2\subset\frac12+2\Z$. Their densities $n_1/A$ and $n_2/A$ add up to $2$. If one set is empty, the other is as in the first paragraph of the proof of Lemma~\ref{lem:geometry} and has density at most $2/\sqrt3<2$, which is impossible. So both are non-empty, both densities are at most $1$, hence both equal $1$. Thus $n_1=n_2$, and Lemma~\ref{lem:geometry} gives the staggered square configuration. That $\Lambda\subset\Gamma$ follows from periodicity. The converse is Lemma~\ref{lem:values} applied to any period lattice.
+
+\ref{B:tdl} Let $A=n$ and $\Lambda_n=\sqrt n\,\Z^2$. With $\Gamma_n$ as in the proof of Theorem~\ref{thm:A}\ref{A:tdl}, put the two layers on $\Gamma_n$ and on its translate by the centre of a cell; each has $n$ points modulo $\Lambda_n$. The energy per unit area of this configuration depends continuously on the lattice $\Gamma_n$ and tends to $\esq(d)$. The lower bound is \ref{B:ineq}.
+\end{proof}
+
+\section{Rigidity in the plane and local crystallisation}\label{sec:planar}
+Call $u=fe^{-\pi\abs z^2/2}$, $f$ entire, a \emph{tempered} LLL function if $\abs{u(z)}\le C(1+\abs z)^k$ for some $C,k$. Then $\rho=\abs u^2$ is a tempered distribution.
+
+\subsection{Rigidity of one component}
+\begin{theorem}\label{thm:planar}
+Let $u\ne0$ be a tempered LLL function and suppose that $e^{2\pi i\abs k^2}\hat\rho=\hat\rho$. Then $u=c\,T_y\Theta_\Gamma$ for a unit square lattice $\Gamma$, $y\in\C$ and $c\ne0$.
+\end{theorem}
+No periodicity is assumed. The rest of this subsection is the proof.
+
+\subsubsection*{The ambiguity function} Let $g(t)=2^{1/4}e^{-\pi t^2}$, and for $\xi=(a,b)\in\R^2$ let $(W(\xi)\phi)(t)=e^{2\pi ib(t-a/2)}\phi(t-a)$. Then $W(\xi)W(\eta)=e^{\pi i\sigma(\xi,\eta)}W(\xi+\eta)$ with $\sigma((a,b),(a',b'))=ba'-ab'$. The tempered LLL functions are the Bargmann transforms of the tempered distributions $\phi_u\in\cS'(\R)$ \cite[Chapters~3 and~11]{Groechenig}: $u(x+iy)=\ip{W(x,-y)g}{\phi_u}$, where $\ip\cdot\cdot$ is antilinear in the first argument. Let $A(\xi)=\ip{\phi_u}{W(\xi)\phi_u}$, a tempered distribution on $\R^2$. Then, as distributions,
+\begin{equation}\label{eq:amb}
+A(a,b)=e^{\pi(a^2+b^2)/2}\,\hat\rho(-b,-a).
+\end{equation}
+For Schwartz functions $\phi_u$ this follows from Moyal's formula, and the general case follows by applying it to $f(rz)$, $r\uparrow1$, whose LLL functions correspond to Schwartz functions converging to $\phi_u$ in $\cS'$. Since $(a,b)\mapsto(-b,-a)$ is orthogonal, the hypothesis of the theorem says that
+\begin{equation}\label{eq:Ainv}
+e^{2\pi i\abs\xi^2}A=A .
+\end{equation}
+
+\subsubsection*{An identity for the product of two ambiguity functions}
+Put $P(\theta,\zeta)=A(\theta+\zeta/2)\,\overline{A(\theta-\zeta/2)}$, a tempered distribution on $\R^4$.
+\begin{lemma}\label{lem:moyal}
+$P$ is invariant under the symplectic Fourier transform in the first variable:
+\begin{equation}\label{eq:moyal}
+\int_{\R^2}P(\kappa,\zeta)\,e^{2\pi i\sigma(\kappa,\theta)}\dd\kappa=P(\theta,\zeta).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Both sides depend continuously on $\phi_u\in\cS'$, so we may take $\phi=\phi_u$ Schwartz. Write $A_{vw}(\xi)=\ip v{W(\xi)w}$. The orthogonality relations read $\int A_{ab}\overline{A_{cd}}=\ip ac\ip db$. Replacing $a,b$ by $W(\eta)a,W(\eta)b$ gives
+\[
+\int A_{ab}(\xi)\overline{A_{cd}(\xi)}\,e^{2\pi i\sigma(\xi,\eta)}\dd\xi=A_{db}(\eta)\overline{A_{ca}(\eta)} .
+\]
+Take $a=b=c=\phi$ and $d=W(-\zeta)\phi$. Then $A_{cd}(\xi)=e^{-\pi i\sigma(\xi,\zeta)}A(\xi-\zeta)$ and $A_{db}(\eta)=e^{\pi i\sigma(\zeta,\eta)}A(\eta+\zeta)$. With $\xi=\kappa+\zeta/2$ and $\eta=\theta-\zeta/2$ all phases cancel and \eqref{eq:moyal} results.
+\end{proof}
+
+\subsubsection*{The support of $A$ lies in a lattice}
+Let $E=\supp A$. By \eqref{eq:Ainv}, $E\subset\{\abs\xi^2\in\Z\}$, and each factor of $P$ satisfies the corresponding equation, so that
+\[
+e^{2\pi i(\abs{\theta+\zeta/2}^2-\abs{\theta-\zeta/2}^2)}P=e^{4\pi i\theta\cdot\zeta}P=P .
+\]
+Apply the transform of Lemma~\ref{lem:moyal} to both sides of $e^{4\pi i\kappa\cdot\zeta}P(\kappa,\zeta)=P(\kappa,\zeta)$. Writing $\sigma(\kappa,\theta)=\kappa\cdot J\theta$, where $J$ is the rotation by $90^\circ$, the factor $e^{4\pi i\kappa\cdot\zeta}$ becomes a translation in $\theta$, and by \eqref{eq:moyal} we obtain
+\begin{equation}\label{eq:shift}
+P(\theta-2J\zeta,\zeta)=P(\theta,\zeta).
+\end{equation}
+Now $\supp P=\{(\theta,\zeta):\theta\pm\zeta/2\in E\}$. So for $\xi,\xi'\in E$, with $\zeta=\xi-\xi'$, \eqref{eq:shift} shows that $\xi+2mJ\zeta\in E$ for all $m\in\Z$. Taking $m=\pm1$ in $\abs{\xi+2mJ\zeta}^2\in\Z$, $\abs\xi^2\in\Z$, gives $8\abs\zeta^2\in\Z$. Hence $16\,\xi\cdot\xi'=8(\abs\xi^2+\abs{\xi'}^2-\abs\zeta^2)\in\Z$. Therefore the squared norms on the group $L$ generated by $E$ lie in $\frac1{16}\Z$, and $L$ is discrete.
+
+\subsubsection*{Only point masses occur}
+Since $E\subset L$, near each $\lambda\in E$ we have $A=q_\lambda(\partial)\delta_\lambda$ with a polynomial $q_\lambda$. The linear map $(\theta,\zeta)\mapsto(\theta-2J\zeta,\zeta)$ fixes $(\lambda,0)$, and near that point $P=q_\lambda(\partial_{\xi_+})\bar q_\lambda(\partial_{\xi_-})\delta$ in the variables $\xi_\pm=\theta\pm\zeta/2$. Invariance of $P$ under this map and its powers means that, on the Fourier side,
+\[
+q(\eta_++2mJv)\,\bar q(\eta_--2mJv)=q(\eta_+)\,\bar q(\eta_-),\qquad v=\eta_++\eta_-,
+\]
+for all $m\in\Z$, where $q$ is $q_\lambda$ with rescaled variables. If $q_d$ is the homogeneous part of $q$ of top degree $d$, the coefficient of $m^{2d}$ on the left is a non-zero multiple of $\abs{q_d(Jv)}^2$. Hence $d=0$, that is, $A=\sum_{\lambda\in E}c_\lambda\delta_\lambda$.
+
+\subsubsection*{Conclusion} By \eqref{eq:amb}, $\rho$ is a trigonometric series with frequencies in an image $L'$ of $L$ under an orthogonal map. So $\rho$ is periodic under $\Gamma_0=\{\gamma:\gamma\cdot k\in\Z\ \forall k\in L'\}$. For $\gamma\in\Gamma_0$ the LLL functions $T_\gamma u$ and $u$ have the same modulus, hence $T_\gamma u=\chi(\gamma)u$ with $\abs{\chi(\gamma)}=1$. The commutation relations force $\gamma\times\gamma'\in\Z$ for $\gamma,\gamma'\in\Gamma_0$. If $L'$ had rank less than two, $\Gamma_0$ would contain a line and a vector not parallel to it, which is impossible. Hence $\Gamma_0$ is a lattice of integer area and $u\in\cH_\chi(\Gamma_0)$. Normalising $u$, we get from Lemma~\ref{lem:toeplitz} that $\ip u{U_ku}\ne0$, $k\in\Gamma_0^*$, only if $k\in\supp\hat\rho$, so only if $\abs k^2\in\Z$. Corollary~\ref{cor:rigid-state} completes the proof of Theorem~\ref{thm:planar}.\qed
+
+\begin{remark}
+The argument up to the reduction to a torus works for other arithmetic progressions of radii: if $e^{2\pi i\abs k^2/a}\hat\rho=\hat\rho$ with $a>0$ and $a^2$ rational, then $\abs u^2$ is periodic with respect to a lattice. The value $a=2/\sqrt3$ corresponds to the triangular lattice.
+\end{remark}
+
+\subsection{Rigidity of two components}
+Let $\psi_\pm$ be the radial Schwartz functions with
+\[
+\hat\psi_+(k)=\frac{\sin(\pi s/2)}{\pi s/2}\,e^{-\pi s},\qquad\hat\psi_-(k)=\cos(\pi s/2)\,e^{-\pi s},\qquad s=\abs k^2 .
+\]
+The zeros of $\hat\psi_+$ are simple and lie at $s=2,4,6,\dots$, those of $\hat\psi_-$ at $s=1,3,5,\dots$
+
+\begin{theorem}\label{thm:planarpair}
+Let $u_1,u_2$ be tempered LLL functions with $\psi_+*(\rho_1+\rho_2-2)=0$ and $\psi_-*(\rho_1-\rho_2)=0$. Then $(u_1,u_2)$ is an interlaced square state.
+\end{theorem}
+\begin{proof}
+The hypotheses give $\hat\psi_+(\hat\rho_1+\hat\rho_2-2\delta_0)=0$ and $\hat\psi_-(\hat\rho_1-\hat\rho_2)=0$. Since $\hat\psi_+$ is a smooth non-vanishing multiple of $e^{\pi is}-1$ away from $s=0$, and $\hat\psi_-$ of $e^{\pi is}+1$, it follows that $\mathsf S(\hat\rho_1+\hat\rho_2)=\hat\rho_1+\hat\rho_2$ and $\mathsf S(\hat\rho_1-\hat\rho_2)=-(\hat\rho_1-\hat\rho_2)$, where $\mathsf S$ is multiplication by $e^{\pi i\abs k^2}$. Hence $\mathsf S\hat\rho_1=\hat\rho_2$ and $\mathsf S\hat\rho_2=\hat\rho_1$, so that $e^{2\pi i\abs k^2}\hat\rho_i=\hat\rho_i$. Near $k=0$ we have $\hat\rho_1+\hat\rho_2=2\delta_0$ and $\hat\rho_1-\hat\rho_2=0$, so $\hat\rho_i=\delta_0$ there: both components are non-zero and have mean density one. By Theorem~\ref{thm:planar}, $u_i=c_iT_{y_i}\Theta_{\Gamma_i}$, and $\abs{c_i}=1$. The support of $\hat\rho_i$ is $\Gamma_i^*$, and $\mathsf S\hat\rho_1=\hat\rho_2$ gives $\Gamma_1=\Gamma_2=\Gamma$. Comparing the Fourier coefficients yields $e^{-2\pi ik\cdot(y_2-y_1)}=(-1)^{\abs k^2}$ for $k\in\Gamma^*$, that is, $y_2-y_1\in c_\Gamma+\Gamma$.
+\end{proof}
+
+\subsection{Local crystallisation for two components}
+\begin{proof}[Proof of Theorem~\ref{thm:C}, first part]
+Let $G_\alpha=E_\alpha(u_1,u_2)-\Esq(\alpha)$ and let $\mathsf f=\abs{\psi_+*(\rho_1+\rho_2-2)}^2+\abs{\psi_-*(\rho_1-\rho_2)}^2$, a $\Lambda$-periodic function. Since $n_1=n_2=1$,
+\[
+\fint\mathsf f=\sum_{\xi\in\Lambda^*\setminus0}e^{-\pi\abs\xi^2}\Bigl[\hat\psi_+(\xi)^2\abs{A_1+A_2}^2+\hat\psi_-(\xi)^2\abs{A_1-A_2}^2\Bigr].
+\]
+By Proposition~\ref{prop:auxA} and the choice of $\psi_\pm$ there is $C_0$ with $e^{-\pi\abs\xi^2}\hat\psi_+^2\le C_0\lambda_-$ and $e^{-\pi\abs\xi^2}\hat\psi_-^2\le C_0\lambda_+$. The identity \eqref{eq:identityA} has zero mode $\Esq(\alpha)$, so $\fint\mathsf f\le 2C_0G_\alpha$.
+
+Let $e(x)=\int_{\R^2}(1+\abs{z-x})^{-5}\mathsf f(z)\dd z$. Then $\int_{\C/\Lambda}e\le C_1G_\alpha\abs\Lambda$. It therefore suffices to find $\eta=\eta(r,\delta)>0$ such that $(u_1,u_2)$ is $(r,\delta)$-square at every $x$ with $e(x)<\eta$. We first note a uniform bound. Choose a radial Schwartz function $K\ge0$ with $\int K=1$, with $\hat K$ supported in $\abs k^2\le\frac12$, and $K>0$ on the unit disc. As $\hat K/\hat\psi_+$ is smooth with compact support, $K*(\rho_1+\rho_2-2)$ is the convolution of a Schwartz function with $\psi_+*(\rho_1+\rho_2-2)$, so
+\[
+\abs{K*(\rho_1+\rho_2)(z)-2}\le C(1+\abs{z-x})^{5/2}\,e(x)^{1/2}.
+\]
+Moreover LLL functions satisfy $\abs{u(z)}^2\le C\int_{\abs{w-z}<1}\abs u^2$. Hence, if $e(x)\le1$, then $\abs{u_i(z)}^2\le C(1+\abs{z-x})^{5/2}$ with a universal constant $C$.
+
+Suppose now that no $\eta$ exists. There are states and points $x_j$ with $e_j(x_j)\to0$ at which the states are not $(r,\delta)$-square. The functions $v_{i,j}=T_{-x_j}u_{i,j}$ obey $\abs{v_{i,j}(w)}^2\le C(1+\abs w)^{5/2}$, so a subsequence converges locally uniformly, with all derivatives, to tempered LLL functions $v_i$ (Montel). By dominated convergence $\psi_\pm*\abs{v_{i,j}}^2\to\psi_\pm*\abs{v_i}^2$ pointwise, and by Fatou's lemma $e_j(x_j)\to0$ implies $\psi_+*(\abs{v_1}^2+\abs{v_2}^2-2)=0$ and $\psi_-*(\abs{v_1}^2-\abs{v_2}^2)=0$. Theorem~\ref{thm:planarpair} shows that $(v_1,v_2)$ is an interlaced square state. So $(u_{1,j},u_{2,j})$ is $(r,\delta)$-square at $x_j$ for large $j$, a contradiction.
+\end{proof}
+
+In the good region the zeros of $u_1$ and $u_2$ are simple and lie, by Rouch\'e's theorem, close to two square lattices shifted by half a period.
+
+\subsection{Local crystallisation for the bilayer}
+\begin{definition}\label{def:goodB}
+Let $x$ be a particle of one layer, and let $\tilde X$ and $\tilde Y$ be the periodic sets of particles of its layer and of the other one. The particle is \emph{$(R,\delta)$-square} if there is a unit square lattice $\Gamma$ such that every point of $(x+\Gamma)\cap B_R(x)$ has exactly one point of $\tilde X$ within distance $\delta$, every point of $\tilde X\cap B_R(x)$ is within $\delta$ of $x+\Gamma$, and the same holds for $\tilde Y$ and $x+c_\Gamma+\Gamma$.
+\end{definition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}, second part]
+Let $\Delta U=U-A\esq(d)$. By \eqref{eq:identityB}, $\Delta U=Q+\frac1{4A}[\mu_-(0)\abs{S_-(0)}^2+\sum_{k\ne0}(\mu_+\abs{S_+}^2+\mu_-\abs{S_-}^2)]$, where $Q$ is the sum of the three lattice sums in $q_1$, $q_2$. By Proposition~\ref{prop:auxB}, $q_1\ge c\,q_1^0$ and $q_2\ge c\,q_2^0$, where $q_i^0(v)=e^{-\pi\theta\abs v^2}\min\{1,\dist(\abs v^2,\cN_i)^2\}$ with $\theta=\max\theta_x$, independently of $d$. Define the local energy of a particle $x$ by $e(x)=\sum'q_1^0(x-x')+\sum q_2^0(x-y)$, the sums running over all periodic copies of the particles of the same and of the other layer. The sum of $e$ over the particles modulo $\Lambda$ is at most $2Q/c$.
+
+Fix $\eta>0$ smaller than $\min_{\abs v\le1/2}q^0_i(v)$, and call a particle \emph{bad} if $e>\eta$. There are at most $2Q/(c\eta)$ bad particles modulo $\Lambda$, and any two particles which are not bad have distance greater than $\frac12$.
+
+Next let $\nu_\pm=\sum_{x\in X+\Lambda}\delta_x\pm\sum_{y\in Y+\Lambda}\delta_y$, and let $\psi_\pm$ now be radial Schwartz functions with
+$\hat\psi_+(k)=\frac{\sin(\pi s/2)}{\pi s/2}e^{-\pi s}$, $\hat\psi_-(k)=\cos(\pi s/2)e^{-\pi s}$ as before. The lower bounds for $\mu_\pm$ give $\abs{\hat\psi_\pm(k)}^2\le C\mu_\pm(k)$ for $k\ne0$, so by Parseval
+\[
+\int_{\R^2/\Lambda}\mathsf f\le C\,\Delta U,\qquad\mathsf f=\abs{\psi_+*(\nu_+-2)}^2+\abs{\psi_-*\nu_-}^2 ,
+\]
+the zero mode of $\nu_-$ being controlled by $\mu_-(0)\abs{S_-(0)}^2$.
+
+Call a particle $x$ which is not bad \emph{$(L,\eta)$-regular} if $B_L(x)$ contains no bad particle, if $\sum_{z\ \mathrm{bad}}(1+\abs{z-x})^{-5}\le\eta$, and if $\int_{B_L(x)}\mathsf f\le\eta$. Because the particles which are not bad are separated, at most $CL^2$ of them lie within distance $L$ of a given bad particle, the sum over them of $(1+\abs{z-x})^{-5}$ is bounded uniformly in $z$, and no point lies in more than $CL^2$ of the discs $B_L(x)$. Summing each of the three conditions over such $x$ modulo $\Lambda$ therefore shows that the number of particles modulo $\Lambda$ which are not $(L,\eta)$-regular is at most $C(L,\eta)\,\Delta U$. It remains to show that for suitable $L$ and $\eta$ every $(L,\eta)$-regular particle is $(R,\delta)$-square.
+
+Suppose not. Take $L=j$, $\eta=1/j$, and $(j,1/j)$-regular particles which are not $(R,\delta)$-square, translated to the origin. By symmetry of the two layers we may assume that these particles belong to the first one. In $B_j$ all particles are separated, so after passing to a subsequence the two layers converge locally to sets $X_\infty\ni0$ and $Y_\infty$. For two points of $X_\infty$, the value of $q_1^0$ at their difference is at most $\lim e(x)=0$; hence $\abs{x-x'}^2\in\cN_1\subset\Z$. In the same way $\abs{y-y'}^2\in\Z$ and $\abs{x-y}^2\in\cN_2\subset\frac12+2\Z$. The functions $\psi_+*(\nu_+^{(j)}-2)$ and $\psi_-*\nu_-^{(j)}$ converge locally uniformly, the contribution of the remote bad particles being $O(1/j)$; hence
+\[
+\psi_+*(\nu_+^\infty-2)=0,\qquad\psi_-*\nu_-^\infty=0 .
+\]
+With $K$ as in the previous proof, $\hat K/\hat\psi_\pm$ is smooth with compact support, so $K*\nu_{X_\infty}=K*\nu_{Y_\infty}=1$. Thus both sets have density one. Arguing as in Lemma~\ref{lem:geometry}, the group generated by $X_\infty$ is a unit square lattice $\Gamma$ and $Y_\infty\subset c_\Gamma+\Gamma$: a triangular lattice is excluded because it would force $X_\infty$ to have density at most $\sqrt3/2$, and for a point $y\in Y_\infty$ the maps $v\mapsto2v\cdot y$ and $v\mapsto\abs v^2$ modulo $2$ are homomorphisms on $\Gamma$ which agree on the generating set $X_\infty$. It remains to exclude vacancies. The Fourier transform $\hat K$ has no non-zero point of $\Gamma^*$ in its support, so $K*\sum_{\Gamma}\delta=1$ and therefore $K*\sum_{\Gamma\setminus X_\infty}\delta=0$. Since $\hat K$ has compact support, $K$ is real analytic and positive almost everywhere; hence $\Gamma\setminus X_\infty$ is empty. The same argument gives $Y_\infty=c_\Gamma+\Gamma$. So the particles at the origin are $(R,\delta)$-square for large $j$, a contradiction.
+\end{proof}
+
+\section{Rotating two-component condensates in a harmonic trap}\label{sec:trap}
+We prove Theorem~\ref{thm:D}. Now $u_i\in\mathrm{LLL}\cap L^2(\C)$, $\ip uv=\int\bar uv$, $\rho_i=\abs{u_i}^2$, $\rho_\pm=\rho_1\pm\rho_2$, and
+\[
+E(u)=\int\bigl(\rho_1^2+\rho_2^2+2\alpha\rho_1\rho_2\bigr),\qquad c_*=\frac{g\,\Esq(\alpha)}4 .
+\]
+
+\subsection{The identity in the plane}
+Let $A_i(\xi)=\ip{u_i}{U_\xi u_i}=e^{\pi\abs\xi^2/2}\hat\rho_i(\xi)$ and $A_{12}(\zeta)=\ip{u_2}{U_\zeta u_1}$. The operators $U_\xi$ satisfy the orthogonality relations $\int_{\R^2}\ip a{U_\xi b}\overline{\ip c{U_\xi d}}\dd\xi=\ip ac\ip db$. The proof of Lemma~\ref{lem:mixed}, with integrals in place of sums, gives $\int F\,A_1\overline{A_2}=\int\hat F\,\abs{A_{12}}^2$ for radial Schwartz $F$, and then the proof of Proposition~\ref{prop:identityA} gives
+\begin{equation}\label{eq:planeidentity}
+E(u)=\frac12\int_{\R^2}\Bigl[\lambda_-\abs{A_1+A_2}^2+\lambda_+\abs{A_1-A_2}^2\Bigr]\dd\xi+\int_{\R^2}m\,\abs{A_{12}}^2\dd\zeta .
+\end{equation}
+
+Fix a radial Schwartz function $K\ge0$ with $\int K=1$ and $\hat K\in C_c^\infty$, $0\le\hat K\le1$, supported in $\abs k^2\le\frac12$. Let $K_\ell(x)=\ell^{-2}K(x/\ell)$ and $m_2=\int\abs x^2K$.
+
+\begin{lemma}\label{lem:coarse}
+For $\alpha\in[0.495,0.846]$, $u_1,u_2\in\mathrm{LLL}\cap L^2$ and $\ell\ge1$,
+\[
+E(u)\ge(1-\ell^{-2})\Bigl[\frac{\Esq}4\norm{K_\ell*\rho_+}_2^2+\kappa(\alpha)\,\norm{K_\ell*\rho_-}_2^2\Bigr].
+\]
+\end{lemma}
+\begin{proof}
+Put $h_e(s)=2\lambda_-e^{\pi s}$ and $h_o(s)=2\lambda_+e^{\pi s}$, so that $\frac12\lambda_-\abs{A_1+A_2}^2=\frac14h_e\abs{\hat\rho_+}^2$ and similarly for $\lambda_+$, $\rho_-$. Here $h_e(0)=\Esq$ and $h_o(0)\ge4\kappa$. A further computer-assisted estimate shows that for the certificates of Proposition~\ref{prop:auxA}
+\begin{equation}\label{eq:linear}
+h_a(s)\ge h_a(0)\,(1-2s),\qquad0\le s\le\tfrac12,\quad a\in\{e,o\},
+\end{equation}
+and this is preserved by convex combinations. Drop the term with $m$ in \eqref{eq:planeidentity}, restrict the first integral to the support of $\hat K_\ell$, where $s\le1/(2\ell^2)$, use \eqref{eq:linear} there, and use $\abs{\hat K_\ell}\le1$.
+\end{proof}
+
+\subsection{Energy and density}
+For $c>0$ the Thomas--Fermi problem $\ETF(c)=\min\{\int(\omega\abs x^2n+cn^2):n\ge0,\int n=M\}$ has the minimiser $n_c=(\mu-\omega\abs x^2)_+/(2c)$, $\ETF(c)=\frac43\sqrt{c\omega/\pi}\,M^{3/2}$, and for all admissible $n$
+\begin{equation}\label{eq:TF}
+\int\bigl(\omega\abs x^2n+cn^2\bigr)\ge\ETF(c)+c\,\norm{n-n_c}_2^2 .
+\end{equation}
+For $c=c_*$ these are $\nTF$, $\ETF$ and $R$ of \eqref{eq:TFdata}, and $\ETF=2c_*\norm{\nTF}^2_2$.
+
+\begin{proposition}\label{prop:trapbounds}
+There are $C,R_0$ such that for $R\ge R_0$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $(1-C/R)\ETF\le\inf F\le\inf_{M_1=M_2=M/2}F\le(1+C/R)\ETF$;
+\item if $F(u_1,u_2)\le(1+C_0/R)\ETF$ and $2\le\ell\le R$, then with $C$ depending also on $C_0$
+\[
+\norm{K_\ell*\rho_+-\nTF}_2^2+\norm{K_\ell*\rho_-}_2^2\le C\bigl(\ell^{-2}+R^{-1}+\ell^2R^{-2}\bigr)\norm{\nTF}_2^2 .
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Lower bound.} Let $n=K_\ell*\rho_+$, $d_-=K_\ell*\rho_-$ and $c_\ell=c_*(1-\ell^{-2})$. Since $K$ is even, $\int\abs x^2\rho_+=\int\abs x^2n-m_2\ell^2M$. Lemma~\ref{lem:coarse} and \eqref{eq:TF} give
+\begin{equation}\label{eq:LB}
+F\ge\ETF(c_\ell)+c_\ell\norm{n-n_{c_\ell}}^2+g\kappa(1-\ell^{-2})\norm{d_-}^2-\omega m_2\ell^2M .
+\end{equation}
+Here $\ETF(c_\ell)\ge(1-\ell^{-2})\ETF$ and $\omega m_2\ell^2M/\ETF=\frac32m_2\ell^2/R^2$. Take $\ell=\sqrt R$.
+
+\emph{Upper bound.} Let $\Theta_1$ be the state $\Theta_\Gamma$ for $\Gamma=\Z[i]$, regarded as a function on $\C$, and $\Theta_2=T_{c_\Gamma}\Theta_1$. Let $\Pi$ be the orthogonal projection of $L^2(\C)$ onto the LLL; its kernel has modulus $e^{-\pi\abs{z-w}^2/2}$. Put $\eta=1/R$, $g_\eta(a)=a_+/\sqrt{a_++\eta}$, $\phi(y)=g_\eta(1-\abs y^2)$, $\chi(x)=\chi_0\phi(x/R)$ with $\chi_0^2=M/(\pi R^2)$, and $w_i=\Pi(\chi\Theta_i)$. Since $\Pi\Theta_i=\Theta_i$,
+\[
+e_i(z):=w_i(z)-\chi(z)\Theta_i(z)=\int\Pi(z,z')\bigl(\chi(z')-\chi(z)\bigr)\Theta_i(z')\dd z' .
+\]
+Using $\abs{g_\eta(a)-g_\eta(b)}\le2\abs{a-b}/\sqrt{b_++\eta}$ one finds $\abs{e_i(Ry)}\le C\chi_0\mathcal E(y)$, where $\mathcal E(y)\le CR^{-1}(1-\abs y^2+\eta)^{-1/2}$ for $\abs y\le1$ and $\mathcal E(y)\le CR^{-1/2}e^{-cR^2(\abs y-1)^2}$ for $\abs y>1$. It follows that
+\[
+\abs{E(w)-E(\chi\Theta)}\le C\chi_0^4R^2\sum_{k=1}^4\int\phi^{4-k}\mathcal E^k=O(\chi_0^4R),
+\]
+the four integrals being $O(R^{-1})$, $O(R^{-2})$, $O(R^{-3}\log R)$ and $O(R^{-3})$,
+and in the same way $\int\abs x^2\bigl(\abs{w_i}^2-\chi^2\abs{\Theta_i}^2\bigr)=O(\chi_0^2R^3)$ and $\int\abs{w_i}^2-\int\chi^2\abs{\Theta_i}^2=O(\chi_0^2R)$. Next, for a bounded periodic function $p$ with average $\bar p$ we have $\abs{\int f(p-\bar p)}\le C\norm{\nabla f}_1$; apply this with $f=\chi^4,\chi^2,\abs x^2\chi^2$. Since $\fint(\abs{\Theta_1}^4+\abs{\Theta_2}^4+2\alpha\abs{\Theta_1\Theta_2}^2)=\Esq$, $\int\phi^2=\frac\pi2+O(\eta)$, $\phi^2\le(1-\abs y^2)_+$, and by the definition of $R$,
+\[
+g\int\abs{\chi}^4\Esq\le\frac{\omega MR^2}3,\quad2\omega\int\abs x^2\chi^2\le\frac{\omega MR^2}3,\quad\int\abs{w_i}^2=\frac M2\bigl(1+O(R^{-1})\bigr),
+\]
+and all errors are $O(R^{-1})$ relative to the main terms. Rescaling $w_i$ to mass $M/2$ gives the upper bound.
+
+\emph{Density.} Combine \eqref{eq:LB} with $F\le(1+C_0/R)\ETF$, and use $\norm{n_{c_\ell}-\nTF}\le C\ell^{-2}\norm{\nTF}$.
+\end{proof}
+
+Part (ii) of Theorem~\ref{thm:D} follows: take $\ell=\sqrt R$ and note that for $\varphi\in C^2_c$ one has $\int\varphi\bigl(f-K_{\ell/R}*f\bigr)=O((\ell/R)^2)\norm f_1$, apply this to $f(y)=R^2M^{-1}\rho_i(Ry)$, and use the estimate of Proposition~\ref{prop:trapbounds}(ii) rescaled.
+
+\subsection{Local structure}
+\begin{proof}[Proof of Theorem~\ref{thm:D}, part (iii)]
+Let $\psi_\pm$ be as in Section~\ref{sec:planar}, multiplied by a small constant $c'>0$, and let $\ell=\sqrt R$, $n=K_\ell*\rho_+$.
+
+\emph{A local defect.} For $c'$ small and $\ell\ge3$,
+\begin{equation}\label{eq:defect}
+E(u)\ge\frac{\Esq}4(1-2\ell^{-2})\norm n_2^2+\int\mathsf f,\qquad\mathsf f=\abs{\psi_+*\rho_+-\hat\psi_+(0)\,n}^2+\abs{\psi_-*\rho_-}^2 .
+\end{equation}
+By \eqref{eq:planeidentity} it suffices to compare frequencies. Let $k=\hat K_\ell(\xi)\in[0,1]$. We need $h_o/4\ge\hat\psi_-^2$, which follows from Proposition~\ref{prop:auxA}, and
+\[
+\frac{h_e}4\ge\frac{\Esq}4(1-2\ell^{-2})\,k^2+\bigl(\hat\psi_+-\hat\psi_+(0)k\bigr)^2 .
+\]
+If $k=0$ this is as before. If $k\ne0$, then $s\le1/(2\ell^2)$, so $h_e\ge\Esq(1-2s)$ by \eqref{eq:linear}, and $\hat\psi_+(s)=\hat\psi_+(0)(1-\vartheta)$ with $0\le\vartheta\le Cs$. The difference of $h_e/4$ and the first term on the right is at least $\frac{\Esq}4[(1-k^2)+\ell^{-2}(2k^2-1)]$. For $k^2\ge\frac34$ this is at least $\frac{\Esq}4[(1-k)+\ell^{-2}/2]$, which dominates $2\hat\psi_+(0)^2[(1-k)^2+\vartheta^2]$; for $k^2<\frac34$ it is bounded below by a positive constant.
+
+\emph{Smallness.} As in \eqref{eq:LB}, \eqref{eq:defect} and $F\le(1+C_0/R)\ETF$ give $\int\mathsf f\le C\norm{\nTF}^2/R$. Let
+\[
+e(x)=\int(1+\abs{z-x})^{-5}\Bigl[\mathsf f(z)+\abs{n(z)-\nTF(x)}^2\Bigr]\dd z .
+\]
+Split $n(z)-\nTF(x)$ into $n(z)-\nTF(z)$ and $\nTF(z)-\nTF(x)$. The first is controlled by Proposition~\ref{prop:trapbounds}(ii). For the second, $\nTF$ has Lipschitz constant $2n_0/R$, $n_0=\nTF(0)$, and it vanishes unless $x$ or $z$ lies in the disc of radius $R$; its contribution to $\int e$ is $O(n_0^2)=O(\norm{\nTF}^2/R^2)$. Hence $\int_{\R^2}e\le C\norm{\nTF}^2/R$.
+
+\emph{Compactness.} There is $\eta=\eta(r,\delta)>0$ such that $\abs x<R$ and $e(x)<\eta\,\nTF(x)^2$ imply that $u/\sqrt{\nTF(x)/2}$ is $(r,\delta)$-square at $x$. Otherwise there is a sequence of data with $e_j(x_j)/n_j^2\to0$, $n_j=\nTF(x_j)$, at which this fails. Put $v_{i,j}=T_{-x_j}u_{i,j}/\sqrt{n_j/2}$ and $\mathsf m_j(w)=n^{(j)}(x_j+w)/n_j$, where $n^{(j)}$ is the smoothed density $K_\ell*\rho_+$ of the $j$-th state. Then
+\begin{multline*}
+\int(1+\abs w)^{-5}\Bigl[\abs{\psi_+*(\abs{v_{1,j}}^2+\abs{v_{2,j}}^2)-2\hat\psi_+(0)\mathsf m_j}^2\\
++\abs{\psi_-*(\abs{v_{1,j}}^2-\abs{v_{2,j}}^2)}^2+4\abs{\mathsf m_j-1}^2\Bigr]\dd w\le\frac{4e_j(x_j)}{n_j^2}\to0 .
+\end{multline*}
+Hence $\psi_+*(\abs{v_{1,j}}^2+\abs{v_{2,j}}^2-2)$ and $\psi_-*(\abs{v_{1,j}}^2-\abs{v_{2,j}}^2)$ tend to zero in the weighted $L^2$ space, and the proof of Theorem~\ref{thm:C} applies word for word.
+
+\emph{Conclusion.} The bad set $B$ is contained in $\{e\ge\eta\nTF^2\}$, so $\int_B\nTF^2\le\eta^{-1}\int e\le C'\norm{\nTF}^2/R$.
+\end{proof}
+
+It follows that $\int_B\nTF\le C''R^{-2/3}M$, and that for $\beta\in(0,1)$ the area of $B$ inside the disc of radius $(1-\beta)R$ is at most $C''/(\beta^2R)$ times the area of the cloud.
+
+\section{Further results}\label{sec:further}
+
+\subsection{Unequal intra-component couplings}\label{ssec:unequal}
+Consider normalised components $v_i\in\cH_{\chi_i}$, $\fint\abs{v_i}^2=1$, and couplings $g_{ij}>0$,
+\[
+E_g(v_1,v_2)=\fint\bigl(g_{11}\abs{v_1}^4+g_{22}\abs{v_2}^4+2g_{12}\abs{v_1v_2}^2\bigr).
+\]
+Put $\bar g=(g_{11}+g_{22})/2$, $\alpha'=g_{12}/\bar g$ and $\varrho=\abs{g_{11}-g_{22}}/\bar g$.
+
+\begin{theorem}\label{thm:unequalg}
+Suppose that $\alpha'\in[\frac12,\frac45]$ and $\varrho\le1$, that is, the larger of $g_{11},g_{22}$ is at most three times the smaller; or that $\alpha'\in[0.497,0.845]$ and $\varrho\le0.3$. Then
+\[
+E_g(v_1,v_2)\ge\theta_3^2\bigl(g_{11}+g_{22}+\sqrt2\,g_{12}\bigr),
+\]
+with equality if and only if $(v_1,v_2)$ is an interlaced square state.
+\end{theorem}
+\begin{proof}
+We treat the first range. The second is identical, with certificates at $\alpha'=0.497,0.845$ and with $\varrho$ replaced by $\varrho/0.3$ in the stability estimate below. Let $(\varphi,m)$ be given by Proposition~\ref{prop:auxA} at $\alpha'$, built from the certificates at $\alpha'=\frac12,\frac45$, for which $\theta=\frac25$. Let $\mathsf r$ be a band-limited function as below, $\chi_{\mathsf r}(x)=e^{-\pi\theta\abs x^2}\mathsf r(\abs x^2)$ and $\Delta=\chi_{\mathsf r}-\hat\chi_{\mathsf r}$, so that $\hat\Delta=-\Delta$. Put $\varphi_1=\bar g\varphi+(g_{11}-g_{22})\Delta$ and $\varphi_2=\bar g\varphi-(g_{11}-g_{22})\Delta$. Since $\hat\varphi_i=-\varphi_i$, we have $\sum\varphi_i\abs{a_i}^2=0$ for $a_i(\xi)=\ip{v_i}{U_\xi v_i}$, and as in Proposition~\ref{prop:identityA}
+\[
+E_g=\sum_{\xi\in\Lambda^*}(a_1,a_2)^*\,Q(\xi)\,(a_1,a_2)+\bar g\sum_\zeta m(\zeta)\abs{a_{12}(\zeta)}^2,\qquad Q=\bar g\begin{pmatrix}\mathsf A+\mathsf c&\mathsf B\\\mathsf B&\mathsf A-\mathsf c\end{pmatrix},
+\]
+with $\mathsf A=w-\varphi/2$, $\mathsf B=\alpha'w-\hat m/2$ and $\mathsf c=(g_{11}-g_{22})(w-\Delta)/(2\bar g)$. Here $\mathsf A\pm\mathsf B=\lambda_\mp$, and $w-\Delta=e^{-\pi\theta s}H$ with $H=e^{-\pi(1-\theta)s}-\mathsf r+K\mathsf r$. Hence $Q\ge0$ if
+\begin{equation}\label{eq:FFH}
+F_eF_o\ge\varrho^2H^2 .
+\end{equation}
+The zero mode is $(1,1)Q(0)(1,1)^T=2\bar g\lambda_-(0)=\theta_3^2(g_{11}+g_{22}+\sqrt2g_{12})$.
+
+To satisfy \eqref{eq:FFH} at the contact points, $H$ must vanish on $\cN_D=\cN_e\cup\cN_o=\{n\ge1:n\bmod8\in\{0,1,2,4,5\}\}$. Let $\Pi_D(s)=\prod_{r\in\{0,1,2,4,5\}}2\sin\frac{\pi(s-r)}8$ and
+\[
+\mathsf r(s)=\Pi_D(s)\Bigl[C+\sum_{n\in\{0\}\cup\cN_D}\frac{e_n}{s-n}\Bigr].
+\]
+The equations $H(n)=0$, $n\in\cN_D$, form a system for $(e_n)_{n\in\cN_D}$ in $\ell^1$ which is a small perturbation of the identity; $e_0$ and $C$ are prescribed. Since $\cN_D$ contains every positive sum of two squares, Poisson summation of $\Delta$ over $\Z^2$ then gives $H(0)=\theta_3^2$. A certificate and a program as in Section~\ref{sec:construction} prove that for $\alpha'=\frac12,\frac45$ the solution satisfies $F_eF_o\ge H^2$ on $[0,\infty)$, with strict inequality outside $\cN_D$. For intermediate $\alpha'$ take convex combinations of $\varphi,m$ and $\mathsf r$; \eqref{eq:FFH} persists because $\sqrt{F_eF_o}$ is concave in $(F_e,F_o)$ and $\abs H$ is convex. This proves the inequality.
+
+In the case of equality, $Q(\xi)$ annihilates $(a_1,a_2)$ for all $\xi\ne0$. If $\abs\xi^2\notin\cN_D$, then $Q(\xi)$ is positive definite, so $a_1=a_2=0$. If $\abs\xi^2\in\cN_e$, then $\lambda_-=H=0<\lambda_+$, so $a_1=a_2$; if $\abs\xi^2\in\cN_o$, then $a_1=-a_2$. Thus \eqref{eq:alternate} holds for $a_i$, and Lemma~\ref{lem:rigidity} and Corollary~\ref{cor:rigid-state} apply. Finally, $Q-(1-\varrho)Q_0\ge0$, where $Q_0$ is $Q$ with $\mathsf c=0$, because this is equivalent to $F_eF_o\ge H^2$. Hence the excess energy is at least $(1-\varrho)$ times $\bar g$ times the non-constant terms of \eqref{eq:identityA}, which gives stability.
+\end{proof}
+
+With $g_{11}=n_1^2$, $g_{22}=n_2^2$ and $g_{12}=\alpha n_1n_2$ one obtains: if $\frac{n_1}{n_2}\in[3^{-1/2},3^{1/2}]$ and $\frac{2\alpha n_1n_2}{n_1^2+n_2^2}\in[\frac12,\frac45]$, then $E_\alpha(u_1,u_2)\ge\theta_3^2(n_1^2+n_2^2+\sqrt2\,\alpha n_1n_2)$, with equality only for interlaced square states with amplitudes $\sqrt{n_i}$. This is stronger than \eqref{eq:thmA}: it gives the exact minimum for unequal densities.
+
+\subsection{No phase separation at small polarisation}
+For $m\in[0,\infty)^2$ let $e(m)$ be the infimum of $E_\alpha$ over all tori, boundary phases and states with $\fint\abs{u_i}^2=m_i$, and let $e_\square(m)=\theta_3^2(m_1^2+m_2^2+\sqrt2\,\alpha m_1m_2)$.
+
+\begin{corollary}\label{cor:polar}
+Let $\alpha\in[\frac35,\frac45]$ and $\abs{n_1-n_2}\le0.075(n_1+n_2)$. Then $e(n)=e_\square(n)$, and $e(m)\ge e_\square(n)+\nabla e_\square(n)\cdot(m-n)$ for all $m\in[0,\infty)^2$. Hence mixing domains of different composition cannot lower the energy.
+\end{corollary}
+\begin{proof}
+Write $s=m_1+m_2$, $t=m_1-m_2$, so that $e_\square=c_ss^2+\kappa_ut^2$ with $c_s,\kappa_u=\theta_3^2(1\pm\alpha/\sqrt2)/2$. By homogeneity let $n_1+n_2=1$ and $n_1-n_2=\tau\ge0$. It suffices to show $e(m)\ge e_\square(m)-c_s(s-1)^2-\kappa_u(t-\tau)^2$. Let $\rho_0=2-\sqrt3$. If $\abs t\le\rho_0s$, then $m_1/m_2\in[3^{-1/2},3^{1/2}]$ and $\alpha'\ge\frac{\sqrt3}2\alpha\ge\frac12$, so $e(m)=e_\square(m)$ by Theorem~\ref{thm:unequalg}. If $\abs t>\rho_0s$, Theorem~\ref{thm:A} gives $e(m)\ge c_ss^2+\kappa t^2$, $\kappa=\kappa(\alpha)$, and it suffices that
+\[
+\mathsf h(s,t)=\kappa t^2-2\kappa_u\tau t+\kappa_u\tau^2+c_s(s-1)^2\ge0\qquad(t\ge\rho_0s).
+\]
+For $\alpha\in[\frac35,\frac45]$ one has $\kappa/\kappa_u\ge0.561$, hence $\tau\le\rho_0\kappa/(2\kappa_u)$. The minimum of $\mathsf h$ in $t$ is at $t_*=\kappa_u\tau/\kappa\le\rho_0/2$. If $\rho_0s\ge t_*$, then $\mathsf h(s,t)\ge\mathsf h(s,\rho_0s)$, and the discriminant of this quadratic in $s$ is non-positive: with $x=\tau/\rho_0\in[0,\kappa/(2\kappa_u)]$ this is $\kappa_ux^2\bigl((\kappa_u-\kappa)\rho_0^2-c_s\bigr)+c_s(2\kappa_ux-\kappa)\le0$. If $\rho_0s<t_*$, then $s<\frac12$ and $\mathsf h\ge c_s/4-\kappa_u^2\tau^2/\kappa\ge(c_s-\rho_0^2\kappa)/4\ge0$.
+\end{proof}
+
+\subsection{Unequal couplings in a trap}
+Let $F_G(u)=\int\omega\abs x^2(\rho_1+\rho_2)+\int(G_{11}\rho_1^2+G_{22}\rho_2^2+2G_{12}\rho_1\rho_2)$ with total mass $M$, where $G_{ij}>0$ and $G_{11},G_{22}>G_{12}/\sqrt2$, and put
+\[
+\mathsf q=\frac{\sqrt2G_{11}-G_{12}}{\sqrt2G_{22}-G_{12}},\qquad c_{\mathrm{eff}}=\theta_3^2\,\frac{G_{11}G_{22}-G_{12}^2/2}{G_{11}+G_{22}-\sqrt2G_{12}} .
+\]
+\begin{theorem}
+Let $g_{11}=G_{11}$, $g_{22}=\mathsf q^2G_{22}$, $g_{12}=\mathsf qG_{12}$ satisfy the first condition of Theorem~\ref{thm:unequalg}. Then $\inf F_G=\ETF(c_{\mathrm{eff}})\,(1+O(R^{-1}))$, where $R^4=4c_{\mathrm{eff}}M/(\pi\omega)$, and in almost minimisers the densities are locally in the ratio $\rho_1:\rho_2=1:\mathsf q$.
+\end{theorem}
+\begin{proof}
+Set $u_2'=u_2/\sqrt{\mathsf q}$; then the interaction is that of the couplings $g_{ij}$ for $(u_1,u_2')$. The certificate of Theorem~\ref{thm:unequalg} gives in the plane $\int(\dots)=\int(\hat\rho_1,\hat\rho_2/\mathsf q)^*\,\mathsf M(\xi)\,(\hat\rho_1,\hat\rho_2/\mathsf q)+\bar g\int m\abs{A_{12}'}^2$ with $\mathsf M=e^{\pi\abs\xi^2}Q\ge0$ and $\mathsf M(0)=Q(0)$ positive definite. So $\mathsf M(\xi)\ge(1-C\abs\xi^2)Q(0)$ for small $\xi$, and for $K$ with small enough Fourier support the interaction is at least $(1-C\ell^{-2})\int\mathsf Q(n_1,n_2)$, where $n_i=K_\ell*\rho_i$ and $\mathsf Q(n_1,n_2)=(n_1,n_2/\mathsf q)Q(0)(n_1,n_2/\mathsf q)^T$. From $H(0)=\theta_3^2$ one gets $Q(0)(1,1)^T=\theta_3^2\,(g_{11}+g_{12}/\sqrt2,\ g_{22}+g_{12}/\sqrt2)^T$. Hence $(1,\mathsf q)$ is the stationary point of $\mathsf Q$ on the line $n_1+n_2=1+\mathsf q$, and $\mathsf Q(n_1,n_2)\ge c_{\mathrm{eff}}(n_1+n_2)^2+c\,(n_2-\mathsf qn_1)^2$. The lower bound and the upper bound, with envelopes in the ratio $1:\mathsf q$, now follow as in Proposition~\ref{prop:trapbounds}.
+\end{proof}
+
+\subsection{Screened bilayers}
+Replace the potentials by
+\[
+V(r)=\frac{e^{-\varkappa r}}r,\qquad W(r)=\frac{e^{-\varkappa\sqrt{r^2+d^2}}}{\sqrt{r^2+d^2}},\qquad\varkappa>0,
+\] keeping backgrounds of density one; then $U$ is given by \eqref{eq:U} without the factors $e^{-tr^2}$. Lengths are measured so that the density per layer is one.
+\begin{theorem}\label{thm:yukawa}
+Let $(d,\varkappa)$ belong to
+\[
+[0.42,0.49]\times[0,4]\ \cup\ [0.455,0.49]\times[0,5]\ \cup\ [0.40,0.42]\times[0,3].
+\]
+Let $\esq(d,\varkappa)$ be the energy per unit area of the staggered square configuration. Then $U\ge A[\esq(d,\varkappa)+\mu(d,\varkappa)\eps^2]$ with $\mu>0.048$, with equality exactly for staggered square configurations with $n_1=n_2$. The thermodynamic limit and the local crystallisation of Theorem~\ref{thm:C} hold as well.
+\end{theorem}
+\begin{proof}
+From $e^{-\varkappa r}/r=\int_0^\infty(\pi\tau)^{-1/2}e^{-\tau r^2-\varkappa^2/(4\tau)}\dd\tau$, split at $\tau=\pi$, one gets with $\beta=\varkappa^2/(4\pi^2)$ and $G(y,\delta)=\int_1^\infty t^{-1/2}e^{-\pi yt-\pi\delta/t}\dd t$
+\[
+V_S(s)=G(s,\beta),\quad W_S(s)=G(s+d^2,\beta),\quad\hat V_L(y)=G(y+\beta,0),\quad\hat W_L(y)=G(y+\beta,d^2),
+\]
+with $s=\abs v^2$, $y=\abs k^2$. Lemma~\ref{lem:ewald} holds with $-2A$ replaced by $-AV_L(0)$ and with $\Delta_0=G(\beta,0)-G(\beta,d^2)$, Proposition~\ref{prop:identityB} holds as it stands, and for $\varkappa=0$ the functions are those of the Coulomb case. The node sets, the dampings $(\frac9{20},\frac7{25})$ and the proof are those of Theorem~\ref{thm:B}; only the targets change. They are analytic in $(d^2,\beta)$, and ten certificates, each valid on a rectangle in these variables, cover the region.
+\end{proof}
+
+\subsection{The many-body ground state energy}
+Let $N$ be the area of $\Lambda$, $\{\phi_{ik}\}_{k\le N}$ an orthonormal basis of $\cH_{\chi_i}$ for $\int_{\C/\Lambda}\abs\phi^2=1$, and $\psi_i(x)=\sum_k\phi_{ik}(x)a_{ik}$ with bosonic annihilators $a_{ik}$. Consider $N_1$ and $N_2$ bosons of two species with the contact Hamiltonian
+\[
+H=g\int_{\C/\Lambda}\Bigl(\tfrac12\psi_1^{*2}\psi_1^2+\tfrac12\psi_2^{*2}\psi_2^2+\alpha\,\psi_1^*\psi_2^*\psi_2\psi_1\Bigr),\qquad g>0 ,
+\]
+and ground state energy $E_0$. Let $\nu_i=N_i/N$, $\nu=(\nu_1+\nu_2)/2$, and $\tau_\Lambda=\sum_{\lambda\in\Lambda\setminus0}e^{-\pi\abs\lambda^2/2}$.
+
+\begin{theorem}\label{thm:manybody}
+For $\alpha\in[0.495,0.846]$,
+\[
+\frac{E_0}N\ge g\Bigl[\frac{\Esq}2(\nu+1)^2+\frac{\kappa}{2}(\nu_1-\nu_2)^2-2(2+\alpha)(1+\tau_\Lambda)(\nu+1)\Bigr],
+\]
+\[
+\frac{E_0}N\le\frac g2\min\fint\bigl(\nu_1^2\abs{u_1}^4+\nu_2^2\abs{u_2}^4+2\alpha\nu_1\nu_2\abs{u_1u_2}^2\bigr),
+\]
+the minimum being over normalised $u_i\in\cH_{\chi_i}$. In particular, for $\nu_1=\nu_2=\nu$,
+\[
+\frac g2\Esq\nu^2-Cg(\nu+1)\le\frac{E_0}N\le\frac g2\bigl(\Esq+\eta_\Lambda\bigr)\nu^2,\qquad\eta_\Lambda=\min E_\alpha-\Esq,
+\]
+where $\eta_\Lambda=0$ if $\Lambda$ lies in a unit square lattice and the phases are compatible, and $\eta_\Lambda=O(N^{-1/2})$ for square tori and arbitrary phases.
+\end{theorem}
+\begin{proof}
+\emph{Lower bound.} Write $H$ with coherent states $\ket Z$, $Z=(Z_1,Z_2)\in\C^{2N}$, in the form $H=\int h(Z)\ket Z\bra Z\,\dd Z/\pi^{2N}$, and let $\Psi_i=\sum_kZ_{ik}\phi_{ik}$ and $K_i(x)=\sum_k\abs{\phi_{ik}(x)}^2$. Since $\psi_i(x)=\sqrt{K_i(x)}\,b$ for a normalised mode $b$, and $b^{*2}b^2=b^2b^{*2}-4bb^*+2$,
+\[
+h=g\int\Bigl[\sum_i\bigl(\tfrac12\abs{\Psi_i}^4-2K_i\abs{\Psi_i}^2+K_i^2\bigr)+\alpha(\abs{\Psi_1}^2-K_1)(\abs{\Psi_2}^2-K_2)\Bigr].
+\]
+The reproducing kernel satisfies $\abs{K_i-1}\le\tau_\Lambda$. Dropping non-negative terms,
+\[
+h\ge\frac g2\int \mathcal Q(\Psi)-g(2+\alpha)(1+\tau_\Lambda)\bigl(\abs{Z_1}^2+\abs{Z_2}^2\bigr),\quad \mathcal Q(\Psi)=\abs{\Psi_1}^4+\abs{\Psi_2}^4+2\alpha\abs{\Psi_1\Psi_2}^2 .
+\]
+Let $\mathsf n_i=\abs{Z_i}^2/N=\fint\abs{\Psi_i}^2$. By Theorem~\ref{thm:A}, $\int \mathcal Q(\Psi)\ge N\bigl[\frac{\Esq}4(\mathsf n_1+\mathsf n_2)^2+\kappa(\mathsf n_1-\mathsf n_2)^2\bigr]$. For a state with density matrix $\Gamma$, the Husimi density $\mathsf m(Z)=\bra Z\Gamma\ket Z/\pi^{2N}$ is a probability density with $\int\mathsf n_i\,\mathsf m=\nu_i+1$, and the energy is $\int h\,\mathsf m$. Jensen's inequality gives the bound.
+
+\emph{Upper bound.} Use the product state with $N_i$ particles in $u_i/\sqrt N$. For the last statement, place an interlaced square state on the lattice $\Gamma_N$ of the proof of Theorem~\ref{thm:A}\ref{A:tdl}. Its energy is stationary, as a function of the lattice shape, at the square lattice, and stationary in the relative translation at the deep hole; $\Gamma_N$ differs from a square lattice by $O(N^{-1/4})$ and the translation by $O(N^{-1/2})$.
+\end{proof}
+
+\begin{corollary}
+Let $\alpha\in[\frac35,\frac45]$ and $\abs{\nu_1-\nu_2}\le0.075(\nu_1+\nu_2)$. On square tori,
+\[
+\frac{E_0}N=\frac g2\theta_3^2\bigl(\nu_1^2+\nu_2^2+\sqrt2\,\alpha\nu_1\nu_2\bigr)+g\,O\bigl(\nu+1+\nu^2N^{-1/2}\bigr).
+\]
+\end{corollary}
+\begin{proof}
+The upper bound is as above. For the lower bound apply the tangent plane inequality of Corollary~\ref{cor:polar} to $\fint \mathcal Q(\Psi)$ for each $Z$, and integrate the resulting affine function of $(\mathsf n_1,\mathsf n_2)$ against $\mathsf m$, using $\nabla e_\square\ge0$.
+\end{proof}
+Coherent state bounds of this kind relate the LLL Bose gas to its Gross--Pitaevskii description \cite{LSY}; the reduction to the LLL model and its strongly correlated regime are treated in \cite{LewinSeiringer}.
+
+\section{Open problems}\label{sec:open}
+Interlaced square lattices are optimal among lattice configurations for $\alpha\in[0.373,0.926]$, and staggered square bilayers among the structures of \cite{SamajTrizac} for $d\in[0.263,0.621]$. It remains to prove optimality on these full intervals; numerical experiments suggest that two-point bounds of the present type are not sharp near their ends. The other phases are open as well, in particular the interlaced triangular and rhombic lattices of the two-component problem and the rectangular, rhombic and hexagonal bilayers. The constants in Theorem~\ref{thm:C} come from compactness, and it would be of interest to make them explicit. Finally, for the trap one would like to describe the vortex lattice on the scale of the whole cloud, as has been done for one component \cite{DFS1,DFS2,DFS3}.
+
+\appendix
+\section{Certification of the sign conditions}\label{app:certification}
+We describe how the programs prove (1)--(3) of Section~\ref{sec:construction}. All numbers are balls with rigorous radii \cite{Arb}. Fix a block and omit its index.
+
+\subsection{The measure and the operator $K$}
+The coefficients $p_l$ of the sine product are computed by repeated convolution. The interval $[0,\tau]$ is cut at the points $t_l$, and then into pieces of length at most $1/8$ (at most $1/24$ for the bilayer certificates with the smaller dampings). On each piece the density of Lemma~\ref{lem:bandlimited} is an entire function of $t$, and integrals against $\lambda(t)e^{\pi iz(t)s}$ are computed by Gauss--Legendre quadrature with $N_q\le72$ points. Let $t_{\mathrm m}$ be the midpoint of a piece and $h$ its half length, and suppose that the integrand is holomorphic and bounded by $B$ on the disc of radius $2h<\theta$ about $t_{\mathrm m}$. Then the quadrature error is at most $8hB\,4^{-N_q}$: the Taylor polynomial of degree $2N_q-1$ at $t_{\mathrm m}$ approximates the integrand on the piece up to $2B\,4^{-N_q}$, the rule is exact for it, and its weights are positive with sum $2h$. On such a disc, with $R=2h$ and $\mathsf a=\abs{t_{\mathrm m}}+R$,
+\[
+\abs\lambda\le\frac1{\theta-R},\quad\abs z\le\frac1{\theta-R}+\theta',\quad\im z\ge\min_{u=\theta\mp R}\frac{u}{\mathsf a^2+u^2}-\theta' .
+\]
+
+\subsection{Bounds for $p_a$ and $Kp_a$}
+On each piece $\mathsf e$ one has bounds $t\le t_{\mathsf e}$, $\abs{\lambda(t)}\le\lambda_{\mathsf e}$, $\abs{z(t)}\le z_{\mathsf e}$, $\pi\im z(t)\ge q_{\mathsf e}>0$ and a bound $m_{\mathsf e}$ for the total variation of $\nu_a$ there, which is linear in $\abs C$, $\sum\abs{c_n}$ and $\sum\abs{d_n}$; the atoms of $\nu_a$ are treated in the same way. Consequently, for all $k\ge0$ and $s\ge0$,
+\begin{equation}\label{eq:pieces}
+\abs{p_a^{(k)}(s)}\le\sum_{\mathsf e}m_{\mathsf e}(\pi t_{\mathsf e})^k,\qquad\abs{(Kp_a)^{(k)}(s)}\le\sum_{\mathsf e}m_{\mathsf e}\lambda_{\mathsf e}(\pi z_{\mathsf e})^ke^{-q_{\mathsf e}s}.
+\end{equation}
+
+\subsection{The linear system}
+The entries of $\mathsf M$ with row node $n\le M$ are obtained by applying $Kp$ to a unit coefficient and evaluating $J_n$. Since $\omega_n$ and $\gamma_n$ depend only on the class of $n$, \eqref{eq:pieces} and a geometric series bound the sum of a column over all row nodes $n>m_0$: a unit coefficient of block $b$ contributes to block $a$ at most
+\[
+\abs{C_{ab}}\sum_{r\in R_a}\frac1{\omega_r}\sum_{\mathsf e}\frac{m_{\mathsf e}\lambda_{\mathsf e}(1+\abs{\gamma_r}+\pi z_{\mathsf e})e^{-q_{\mathsf e}n_r}}{1-e^{-q_{\mathsf e}P_a}},
+\]
+where $n_r$ is the first node above $m_0$ in the class $r$. With $m_0=0$ this gives $S$, with $m_0=M$ it gives $\eta$. The finite block is inverted in ball arithmetic. The residual of the reference solution is computed for the rows $n\le M$ and bounded by the same series for $n>M$, including the tail of the targets; Lemma~\ref{lem:finiteblock} then gives $\Delta$. In the bilayer the targets and reference solutions are polynomials in $d^2-d_c^2$ of degree $8$ on each interval, and the Taylor remainder of the targets is added to the residual. For the targets one uses $\partial_s^kE_{1/2}(\pi s)=(-\pi)^kE_{1/2-k}(\pi s)$, where $E_p(z)=\int_1^\infty t^{-p}e^{-zt}\dd t$, and the expansion of $\hat W_L$ in powers of $e^{-\pi d^2/t}$.
+
+\subsection{Signs on a compact interval}
+On $[0,S_*]$, with $S_*=60$ (LLL) or $100$ (bilayer), one expands $F_a$ in a Taylor polynomial of degree $20$ or $16$ on small cells, using \eqref{eq:pieces}, $\norm{x-\tilde x}\le\Delta$ and the targets to bound the remainder. A lower bound on a cell is the minimum of the quadratic part minus the sum of the moduli of the other terms. In cells around the nodes one proves $F_a''>0$; since $F_a(n)=F_a'(n)=0$ this gives $F_a(s)\ge\frac12\min F_a''\,(s-n)^2$. On the other cells one proves $F_a>0$, bisecting when necessary. For the bilayer the targets of $F_1,F_+,F_-$ are singular at $s=0$; on a short initial interval positivity follows from the monotonicity of the targets and a bound for the remaining entire function.
+
+\subsection{Signs near infinity}
+Let $R_a(s)=C_a+\sum_{n\le n_0}\bigl(c_n(s-n)^{-2}+d_n(s-n)^{-1}\bigr)$ with $n_0=40$ or $70$, and write $F_a=\sigma_a\Pi_aR_a+Z_a$. The function $Z_a$ has a double zero at every node. Let $\kappa_a^0>0$ be the smaller of the values of $\omega_n$ and of $\Pi_a$ divided by the squared half gap at the midpoints between zeros. Then
+\[
+\Pi_a(s)\ge\kappa_a^0\,(s-n)^2,\qquad n\text{ the zero nearest to }s,
+\]
+because $\log\bigl(\Pi_a(s)/(s-n)^2\bigr)$ is concave between $n$ and the neighbouring midpoints. For $s\ge S_*$ this zero is a node, and $\abs{Z_a(s)}\le\frac12\sup\abs{Z_a''}\,(s-n)^2$. So $F_a\ge\bigl(\kappa^0_a\inf\sigma_aR_a-\frac12\sup\abs{Z_a''}\bigr)(s-n)^2$. The infimum is bounded in the variable $1/s\in[0,1/S_*]$, and $Z_a''$ by \eqref{eq:pieces}.
+
+\subsection{Further certificates}
+The difference function of Theorem~\ref{thm:unequalg} is treated in the same way, with simple zeros; on the tail one uses $\Pi_D^2=\Pi_e\Pi_o$, where $\Pi_e,\Pi_o$ are the sine products of the blocks $e,o$. For screened bilayers there are two parameters, $d^2$ and $\beta$, and expansions of total degree $8$. The estimate \eqref{eq:linear} and the bounds for $\mu_-(0)$ are obtained from the same enclosures.
+
+\section{Programs and formal statements}\label{app:files}
+The files accompanying this paper are organised as follows.
+
+\subsection{Interval arithmetic}
+The directory \texttt{verification} uses Python with \texttt{python-flint}. The script \texttt{run\_all.sh} runs everything; the outputs of one run are in \texttt{reference\_output}. The run takes about one hour of processor time and less than 1\,GB of memory per process. In the programs the blocks $+,-$ of Section~\ref{sec:construction} are called \texttt{p}, \texttt{m}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.42\textwidth}p{0.52\textwidth}@{}}
+\toprule
+program & proves\\
+\midrule
+\texttt{verify\_lll.py} & Proposition~\ref{prop:auxA} (certificates \texttt{lll\_*.json})\\
+\texttt{verify\_bilayer.py} & Proposition~\ref{prop:auxB} (certificates \texttt{bilayer\_*.json})\\
+\texttt{verify\_coupling.py} & \eqref{eq:FFH} for Theorem~\ref{thm:unequalg} (\texttt{coupling\_*.json})\\
+\texttt{verify\_screened.py} & the signs for Theorem~\ref{thm:yukawa} (\texttt{screened\_*.json})\\
+\texttt{constants\_lll.py} & $\lambda_+(0)$ and \eqref{eq:linear}\\
+\texttt{constants\_bilayer.py},\newline\texttt{constants\_screened.py} & lower bounds for $\mu_-(0)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Lean}
+The directory \texttt{lean} contains a development for Lean 4 with Mathlib. The file \texttt{SQ/Statement.lean} defines the configurations, the energies (for the bilayer as the limit \eqref{eq:U}, without using Ewald's formula) and the statements, using only Mathlib.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{0.5\textwidth}@{}}
+\toprule
+declaration & content\\
+\midrule
+\texttt{SQ.mainStatementA} & Theorem~\ref{thm:A}\ref{A:ineq},\ref{A:eq} for $\alpha\in[0.495,0.846]$\\
+\texttt{SQ.eSqA\_is\_attained} & the value $\Esq(\alpha)$ is attained\\
+\texttt{SQ.mainStatementB} & Theorem~\ref{thm:B}\ref{B:ineq},\ref{B:eq} for $d\in[0.37,0.495]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In these statements the constants of the unequal-density terms are asserted to be positive, without numerical values, and the equality case of Theorem~\ref{thm:A} is expressed through the densities $\abs{u_i}^2$, which determine $u_i$ up to a constant. Apart from the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}, the three theorems use the axioms introduced by \texttt{native\_decide}, which is applied only to evaluate Boolean checking functions, whose soundness is proved, on explicit data. The Lean proofs have their own certificates and checkers and do not rely on the Python programs.
+
+\begin{thebibliography}{99}
+\bibitem{Abrikosov} A.~A.~Abrikosov, Nobel lecture: Type-II superconductors and the vortex lattice, \emph{Rev. Mod. Phys.} \textbf{76} (2004), 975--979.
+
+\bibitem{ABD} A.~Aftalion, X.~Blanc and J.~Dalibard, Vortex patterns in a fast rotating Bose--Einstein condensate, \emph{Phys. Rev. A} \textbf{71} (2005), 023611.
+
+\bibitem{ABN} A.~Aftalion, X.~Blanc and F.~Nier, Lowest Landau level functional and Bargmann spaces for Bose--Einstein condensates, \emph{J. Funct. Anal.} \textbf{241} (2006), 661--702.
+
+\bibitem{AftalionMasonWei} A.~Aftalion, P.~Mason and J.~Wei, Vortex-peak interaction and lattice shape in rotating two-component Bose--Einstein condensates, \emph{Phys. Rev. A} \textbf{85} (2012), 033614.
+
+\bibitem{Antlanger} M.~Antlanger, G.~Kahl, M.~Mazars, L.~\v Samaj and E.~Trizac, Rich polymorphic behavior of Wigner bilayers, \emph{Phys. Rev. Lett.} \textbf{117} (2016), 118002.
+
+\bibitem{BeterminDeLucaPetrache} L.~B\'etermin, L.~De Luca and M.~Petrache, Crystallization to the square lattice for a two-body potential, \emph{Arch. Ration. Mech. Anal.} \textbf{240} (2021), 987--1053.
+
+\bibitem{BlancLewin} X.~Blanc and M.~Lewin, The crystallization conjecture: a review, \emph{EMS Surv. Math. Sci.} \textbf{2} (2015), 255--306.
+
+\bibitem{Cheng} Q.~Cheng, The Abrikosov ratio in the lowest Landau level: sharp values, rigidity, and stability, preprint, arXiv:2612.12459 (2026).
+
+\bibitem{CohnElkies} H.~Cohn and N.~Elkies, New upper bounds on sphere packings I, \emph{Ann. of Math.} \textbf{157} (2003), 689--714.
+
+\bibitem{CohnKumar} H.~Cohn and A.~Kumar, Universally optimal distribution of points on spheres, \emph{J. Amer. Math. Soc.} \textbf{20} (2007), 99--148.
+
+\bibitem{CKMRV24} H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko and M.~Viazovska, The sphere packing problem in dimension $24$, \emph{Ann. of Math.} \textbf{185} (2017), 1017--1033.
+
+\bibitem{CKMRV} H.~Cohn, A.~Kumar, S.~D.~Miller, D.~Radchenko and M.~Viazovska, Universal optimality of the $E_8$ and Leech lattices and interpolation formulas, \emph{Ann. of Math.} \textbf{196} (2022), 983--1082.
+
+\bibitem{deLaat} D.~de Laat, F.~M.~de Oliveira Filho and F.~Vallentin, Upper bounds for packings of spheres of several radii, \emph{Forum Math. Sigma} \textbf{2} (2014), e23.
+
+\bibitem{DFS1} G.~Di Fratta and V.~V.~Slastikov, The triangular Abrikosov constant and the Thomas--Fermi $\Gamma$-limit of rotating Bose--Einstein condensates, preprint, arXiv:2611.17543 (2026).
+
+\bibitem{DFS2} G.~Di Fratta and V.~V.~Slastikov, Vortex crystallization in rapidly rotating Bose--Einstein condensates: I. Single-crystal selection and bulk vortex density, preprint, arXiv:2612.25476 (2026).
+
+\bibitem{DFS3} G.~Di Fratta and V.~V.~Slastikov, Vortex crystallization in rapidly rotating Bose--Einstein condensates. II. Elastic deformation of the ground-state lattice, preprint, arXiv:2612.37587 (2026).
+
+\bibitem{GST} P.~Germain, V.~Schwinte and L.~Thomann, On the stability of the Abrikosov lattice in the lowest Landau level, \emph{J. \'Ec. polytech. Math.} \textbf{12} (2025), 585--640.
+
+\bibitem{GoldoniPeeters} G.~Goldoni and F.~M.~Peeters, Stability, dynamical properties, and melting of a classical bilayer Wigner crystal, \emph{Phys. Rev. B} \textbf{53} (1996), 4591--4603.
+
+\bibitem{Groechenig} K.~Gr\"ochenig, \emph{Foundations of time-frequency analysis}, Birkh\"auser, Boston, 2001.
+
+\bibitem{HardinTenpas} D.~Hardin and N.~Tenpas, Universally optimal periodic configurations in the plane, \emph{Discrete Anal.} (2025), no.~26.
+
+\bibitem{Ho} T.-L.~Ho, Bose--Einstein condensates with large number of vortices, \emph{Phys. Rev. Lett.} \textbf{87} (2001), 060403.
+
+\bibitem{Arb} F.~Johansson, Arb: efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292.
+
+\bibitem{KTU} K.~Kasamatsu, M.~Tsubota and M.~Ueda, Vortex phase diagram in rotating two-component Bose--Einstein condensates, \emph{Phys. Rev. Lett.} \textbf{91} (2003), 150406.
+
+\bibitem{KTUreview} K.~Kasamatsu, M.~Tsubota and M.~Ueda, Vortices in multicomponent Bose--Einstein condensates, \emph{Int. J. Mod. Phys. B} \textbf{19} (2005), 1835--1904.
+
+\bibitem{KNS} A.~Kulikov, F.~Nazarov and M.~Sodin, Fourier uniqueness and non-uniqueness pairs, preprint, arXiv:2306.14013 (2023).
+
+\bibitem{Kuopanportti} P.~Kuopanportti, J.~A.~M.~Huhtam\"aki and M.~M\"ott\"onen, Exotic vortex lattices in two-species Bose--Einstein condensates, \emph{Phys. Rev. A} \textbf{85} (2012), 043613.
+
+\bibitem{LewinSeiringer} M.~Lewin and R.~Seiringer, Strongly correlated phases in rapidly rotating Bose gases, \emph{J. Stat. Phys.} \textbf{137} (2009), 1040--1062.
+
+\bibitem{LSY} E.~H.~Lieb, R.~Seiringer and J.~Yngvason, Yrast line of a rapidly rotating Bose gas: Gross--Pitaevskii regime, \emph{Phys. Rev. A} \textbf{79} (2009), 063626.
+
+\bibitem{LuoWeiARMA} S.~Luo and J.~Wei, On minima of sum of theta functions and application to Mueller--Ho conjecture, \emph{Arch. Ration. Mech. Anal.} \textbf{243} (2022), 139--199.
+
+\bibitem{LuoWei} S.~Luo and J.~Wei, A complete proof of Mueller--Ho conjecture, preprint, arXiv:2610.12203 (2026).
+
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs}, 2020, 367--381.
+
+\bibitem{MessinaLoewen} R.~Messina and H.~L\"owen, Reentrant transitions in colloidal or dusty plasma bilayers, \emph{Phys. Rev. Lett.} \textbf{91} (2003), 146101.
+
+\bibitem{Montgomery} H.~L.~Montgomery, Minimal theta functions, \emph{Glasgow Math. J.} \textbf{30} (1988), 75--85.
+
+\bibitem{Lean4} L.~de Moura and S.~Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction -- CADE 28}, Lecture Notes in Comput. Sci. 12699, Springer, 2021, 625--635.
+
+\bibitem{MuellerHo} E.~J.~Mueller and T.-L.~Ho, Two-component Bose--Einstein condensates with a large number of vortices, \emph{Phys. Rev. Lett.} \textbf{88} (2002), 180403.
+
+\bibitem{MuratovSimon} C.~B.~Muratov and T.~M.~Simon, Wigner crystallization in the plane, preprint, arXiv:2612.00414 (2026).
+
+\bibitem{NguyenRougerie} D.-T.~Nguyen and N.~Rougerie, Thomas--Fermi profile of a fast rotating Bose--Einstein condensate, \emph{Pure Appl. Anal.} \textbf{4} (2022), 535--569; erratum \textbf{7} (2025), 243--249.
+
+\bibitem{OpenAIUO} OpenAI, Universal optimality of the triangular lattice, preprint, September 2026, \url{https://github.com/openai/math}.
+
+\bibitem{OpenAIatomic} OpenAI, An atomic certificate for triangular-lattice universal optimality, preprint, September 2026, \url{https://github.com/openai/math}.
+
+\bibitem{PetracheSerfaty} M.~Petrache and S.~Serfaty, Crystallization for Coulomb and Riesz interactions as a consequence of the Cohn--Kumar conjecture, \emph{Proc. Amer. Math. Soc.} \textbf{148} (2020), 3047--3057.
+
+\bibitem{SamajTrizacEPL} L.~\v Samaj and E.~Trizac, Ground state of classical bilayer Wigner crystals, \emph{EPL} \textbf{98} (2012), 36004.
+
+\bibitem{SamajTrizac} L.~\v Samaj and E.~Trizac, Critical phenomena and phase sequence in a classical bilayer Wigner crystal at zero temperature, \emph{Phys. Rev. B} \textbf{85} (2012), 205131.
+
+\bibitem{Schweikhard} V.~Schweikhard, I.~Coddington, P.~Engels, S.~Tung and E.~A.~Cornell, Vortex-lattice dynamics in rotating spinor Bose--Einstein condensates, \emph{Phys. Rev. Lett.} \textbf{93} (2004), 210403.
+
+\bibitem{Theil} F.~Theil, A proof of crystallization in two dimensions, \emph{Comm. Math. Phys.} \textbf{262} (2006), 209--236.
+
+\bibitem{TravenecSamaj} I.~Trav\v enec and L.~\v Samaj, Phase diagram and critical properties of Yukawa bilayers, \emph{Phys. Rev. E} \textbf{92} (2015), 022306.
+
+\bibitem{Viazovska} M.~S.~Viazovska, The sphere packing problem in dimension $8$, \emph{Ann. of Math.} \textbf{185} (2017), 991--1015.
+
+\bibitem{Yu} Y.~Yu, Uniform quantitative rigidity of the Abrikosov lattice on compatible magnetic tori, preprint, Zenodo, doi:10.5281/zenodo.25158704 (2026).
+\end{thebibliography}
+
+\end{document}

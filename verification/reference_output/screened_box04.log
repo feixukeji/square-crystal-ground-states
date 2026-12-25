@@ -1,0 +1,34 @@
+[    0.0s] block 1: P=72 |R|=35 tau=35/36 nodes=69 points=2416 Nq=68 lambda_max=[2.222 +/- 3.20e-4] z_max=[1.942 +/- 3.39e-4] q_min=[0.3521 +/- 8.78e-6] kappa=[0.02483 +/- 4.29e-6]
+[    0.0s] block 2: P=18 |R|=7 tau=7/9 nodes=55 points=512 Nq=72 lambda_max=[2.222 +/- 2.85e-4] z_max=[1.942 +/- 2.97e-4] q_min=[0.8712 +/- 8.32e-6] kappa=[0.4825 +/- 4.10e-5]
+[    0.1s] block p: P=72 |R|=21 tau=7/12 nodes=41 points=1450 Nq=68 lambda_max=[3.572 +/- 4.27e-4] z_max=[3.122 +/- 3.99e-4] q_min=[0.6873 +/- 2.48e-5] kappa=[0.06815 +/- 1.66e-6]
+[    0.1s] block m: P=4 |R|=1 tau=1/2 nodes=35 points=290 Nq=72 lambda_max=[3.572 +/- 4.65e-4] z_max=[3.122 +/- 4.45e-4] q_min=[1.265 +/- 1.56e-4] kappa=[1.000 +/- 3e-9]
+[    0.1s] ==== d in [21/50, 91/200], beta in [51/500, 229/1000]  i.e. kappa in [[2.0066885 +/- 3.50e-8], [3.0067520 +/- 6.97e-9]]
+[    1.0s] mass matrices built
+[   10.0s] system matrix built, size 400
+[   11.1s] ||(finite block)^-1||_1 <= [52.412524 +/- 3.30e-7]
+[   12.3s] operator bounds: S <= [638.75 +/- 2.50e-3], delta <= [4.9751e-22 +/- 3.10e-27]
+[   12.3s] residual: finite [3.4565e-11 +/- 4.25e-16], tail [2.3872e-19 +/- 3.52e-24];  l1 distance to exact solution <= [1.8116e-9 +/- 2.47e-14]
+[   12.9s] bound at centre: [-2.18669 +/- 4.93e-6]    square bilayer: [-2.18668993331886 +/- 1.23e-15]
+[   13.3s] F_1 > 0 on (0, 1/100]: >= [6.8709 +/- 1.33e-5]
+[   75.2s]     F_1: 100 cells, at s = 49.625
+[  130.3s] F_1: 50 node cells (min F/(s-n)^2 >= [0.001591 +/- 4.04e-8] at s=4.0), 194 other cells (min F >= [9.953e-5 +/- 4.67e-9] at s=5.5000)
+[  130.4s] tail F_1: sigma R >= [3.85078 +/- 7.37e-7], |Z''| <= [1.8707e-6 +/- 1.54e-11], kappa = [0.024826 +/- 2.83e-7]: F >= [0.095597 +/- 4.58e-7] (s-m)^2 for s >= 100.0
+[  130.4s] F_1(s) >= [9.9535e-5 +/- 3.32e-10] * min(1, dist(s, N_1)^2)
+[  152.4s]     F_2: 100 cells, at s = 42.875
+[  171.2s]     F_2: 200 cells, at s = 86.875
+[  177.0s] F_2: 40 node cells (min F/(s-n)^2 >= [0.002084 +/- 4.53e-7] at s=2.5), 230 other cells (min F >= [0.0001802 +/- 2.75e-8] at s=2.8750)
+[  177.0s] tail F_2: sigma R >= [0.0307540 +/- 3.25e-8], |Z''| <= [7.8006e-8 +/- 1.85e-13], kappa = [0.48246 +/- 9.67e-7]: F >= [0.014838 +/- 4.79e-7] (s-m)^2 for s >= 100.0
+[  177.0s] F_2(s) >= [0.00018017 +/- 2.56e-9] * min(1, dist(s, N_2)^2)
+[  184.6s] F_p > 0 on [0, 1/2]: 16 cells, min >= [0.20517 +/- 4.12e-6]
+[  197.4s]     F_p: 100 cells, at s = 48.500
+[  210.2s]     F_p: 200 cells, at s = 94.000
+[  210.9s] F_p: 30 node cells (min F/(s-n)^2 >= [0.002918 +/- 2.95e-7] at s=16.0), 213 other cells (min F >= [7.086e-5 +/- 4.24e-9] at s=4.5000)
+[  211.0s] tail F_p: sigma R >= [0.0728715 +/- 4.37e-8], |Z''| <= [3.6792e-7 +/- 2.29e-12], kappa = [0.068148 +/- 3.48e-7]: F >= [0.0049659 +/- 1.47e-8] (s-m)^2 for s >= 100.0
+[  211.0s] F_p(s) >= [7.0856e-5 +/- 2.35e-10] * min(1, dist(s, N_p)^2)
+[  211.5s] F_m > 0 on [0, 1/2]: 16 cells, min >= [0.010616 +/- 2.48e-7]
+[  215.8s]     F_m: 100 cells, at s = 56.000
+[  219.4s] F_m: 25 node cells (min F/(s-n)^2 >= [0.003750 +/- 1.79e-7] at s=5.0), 177 other cells (min F >= [0.0001006 +/- 1.92e-8] at s=4.5000)
+[  219.5s] tail F_m: sigma R >= [0.236996 +/- 1.22e-7], |Z''| <= [7.3555e-9 +/- 4.08e-14], kappa = [1.0000 +/- 3e-10]: F >= [0.23700 +/- 3.89e-6] (s-m)^2 for s >= 100.0
+[  219.5s] F_m(s) >= [0.00010062 +/- 8.42e-10] * min(1, dist(s, N_m)^2)
+[  219.5s] box d in [21/50, 91/200], beta in [51/500, 229/1000]: all sign conditions certified
+ALL CHECKS PASSED (box 0): d in [42/100, 455/1000], beta in [102/1000, 229/1000]

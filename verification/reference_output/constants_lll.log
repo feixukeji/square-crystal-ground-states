@@ -1,0 +1,36 @@
+[    0.2s] mass matrices built
+[    2.3s] system matrix built, size 196
+[    2.6s] ||(finite block)^-1||_1 <= [5.0795128 +/- 2.02e-8]
+[    2.6s] operator bounds: S <= [17.551 +/- 1.44e-5], delta <= [1.5642e-17 +/- 1.07e-22]
+[    2.6s] residual: finite [1.2711e-10 +/- 2.56e-15], tail [3.0488e-13 +/- 1.51e-18];  l1 distance to exact solution <= [6.7315e-10 +/- 4.80e-15]
+RESULT alpha=99/200: E_sq=[3.186962 +/- 3.25e-7]  lambda_+(0)=[0.6559737 +/- 7.09e-8]  [square-pair value theta3^2(1-alpha/sqrt2)=[0.7672003124 +/- 1.26e-11]]  C_e=1  C_o=3/2  (S0=1/2)
+[    3.6s] mass matrices built
+[    5.6s] system matrix built, size 196
+[    5.9s] ||(finite block)^-1||_1 <= [5.0795128 +/- 2.02e-8]
+[    5.9s] operator bounds: S <= [17.551 +/- 1.44e-5], delta <= [1.5642e-17 +/- 1.07e-22]
+[    5.9s] residual: finite [4.8822e-11 +/- 1.08e-16], tail [9.6646e-13 +/- 4.74e-18];  l1 distance to exact solution <= [3.3512e-10 +/- 2.19e-15]
+RESULT alpha=423/500: E_sq=[3.7728698 +/- 6.21e-8]  lambda_+(0)=[0.2302459 +/- 2.78e-8]  [square-pair value theta3^2(1-alpha/sqrt2)=[0.4742462910 +/- 4.02e-11]]  C_e=1/2  C_o=2  (S0=1/2)
+[    6.9s] mass matrices built
+[    8.7s] system matrix built, size 196
+[    9.0s] ||(finite block)^-1||_1 <= [6.2486133 +/- 4.41e-8]
+[    9.0s] operator bounds: S <= [15.032 +/- 5.71e-5], delta <= [2.0323e-16 +/- 4.53e-22]
+[    9.0s] residual: finite [4.9050e-14 +/- 1.16e-19], tail [1.4026e-15 +/- 3.51e-20];  l1 distance to exact solution <= [4.3964e-13 +/- 4.22e-18]
+RESULT alpha=1/2: E_sq=[3.1953080397 +/- 5.76e-11]  lambda_+(0)=[0.6495878523 +/- 5.29e-11]  [square-pair value theta3^2(1-alpha/sqrt2)=[0.7630271782 +/- 2.10e-11]]  C_e=1  C_o=3/2  (S0=1/2)
+[   10.1s] mass matrices built
+[   11.9s] system matrix built, size 196
+[   12.2s] ||(finite block)^-1||_1 <= [6.2486133 +/- 4.41e-8]
+[   12.2s] operator bounds: S <= [15.032 +/- 5.71e-5], delta <= [2.0323e-16 +/- 4.53e-22]
+[   12.2s] residual: finite [3.0053e-14 +/- 2.01e-19], tail [8.8807e-16 +/- 4.99e-21];  l1 distance to exact solution <= [2.7209e-13 +/- 1.27e-18]
+RESULT alpha=4/5: E_sq=[3.6960841447 +/- 4.25e-11]  lambda_+(0)=[0.2876945214 +/- 4.71e-11]  [square-pair value theta3^2(1-alpha/sqrt2)=[0.5126391257 +/- 2.32e-11]]  C_e=1/2  C_o=2  (S0=1/2)
+[   13.3s] mass matrices built
+[   15.2s] system matrix built, size 196
+[   15.5s] ||(finite block)^-1||_1 <= [6.2486133 +/- 4.41e-8]
+[   15.5s] operator bounds: S <= [15.032 +/- 5.71e-5], delta <= [2.0323e-16 +/- 4.53e-22]
+[   15.5s] residual: finite [4.6707e-14 +/- 7.01e-20], tail [1.2917e-15 +/- 2.05e-20];  l1 distance to exact solution <= [4.1447e-13 +/- 1.13e-18]
+RESULT alpha=497/1000: E_sq=[3.1903002787 +/- 9.22e-11]  lambda_+(0)=[0.6533630141 +/- 4.76e-11]  [square-pair value theta3^2(1-alpha/sqrt2)=[0.7655310587 +/- 4.09e-12]]  C_e=1  C_o=3/2  (S0=1/2)
+[   16.6s] mass matrices built
+[   18.4s] system matrix built, size 196
+[   18.7s] ||(finite block)^-1||_1 <= [6.2486133 +/- 4.41e-8]
+[   18.7s] operator bounds: S <= [15.032 +/- 5.71e-5], delta <= [2.0323e-16 +/- 4.53e-22]
+[   18.7s] residual: finite [3.1392e-14 +/- 4.59e-19], tail [9.1094e-16 +/- 2.28e-21];  l1 distance to exact solution <= [2.8263e-13 +/- 3.99e-18]
+RESULT alpha=169/200: E_sq=[3.7712005605 +/- 7.16e-11]  lambda_+(0)=[0.2313668579 +/- 5.22e-11]  [square-pair value theta3^2(1-alpha/sqrt2)=[0.4750809178 +/- 1.51e-12]]  C_e=1/2  C_o=2  (S0=1/2)

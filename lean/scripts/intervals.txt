@@ -1,0 +1,14 @@
+# Intervals of layer distances d covered by the certificates of Theorem B: name, lower end, upper end.
+# The names label the files SQ/Cert/<name>*.lean and SQ/B/Cert<name>.lean.
+B0   0.37     0.3775
+B1   0.3775   0.385
+B2a  0.385    0.3925
+B2b  0.3925   0.40
+B3a  0.40     0.41
+B3b  0.41     0.42
+B4   0.42     0.455
+B5   0.455    0.485
+E0   0.485    0.49
+E1a  0.49     0.49125
+E1c  0.49125  0.4925
+E1y  0.4925   0.495

@@ -1,0 +1,25 @@
+[    0.0s] ==== alpha = 423/500  theta = 3/10  M = 96
+[    0.0s] block e: P=8 |R|=3 tau=3/4 nodes=36 points=436 Nq=72 lambda_max=[3.334 +/- 4.72e-4] z_max=[3.034 +/- 4.46e-4] q_min=[0.5019 +/- 1.92e-5] kappa=[1.172 +/- 4.28e-4]
+[    0.0s] block o: P=4 |R|=1 tau=1/2 nodes=24 points=290 Nq=72 lambda_max=[3.333 +/- 4.21e-4] z_max=[3.033 +/- 4.32e-4] q_min=[1.829 +/- 4.97e-4] kappa=[1.000 +/- 3e-9]
+[    0.0s] block h: P=18 |R|=7 tau=7/9 nodes=38 points=512 Nq=72 lambda_max=[3.334 +/- 4.57e-4] z_max=[3.034 +/- 4.30e-4] q_min=[0.4137 +/- 1.30e-5] kappa=[0.4825 +/- 4.10e-5]
+[    0.2s] mass matrices built
+[    2.2s] system matrix built, size 196
+[    2.5s] ||(finite block)^-1||_1 <= [5.0795128 +/- 2.02e-8]
+[    2.5s] operator bounds: S <= [17.551 +/- 1.44e-5], delta <= [1.5642e-17 +/- 1.07e-22]
+[    2.5s] residual: finite [4.8822e-11 +/- 1.08e-16], tail [9.6646e-13 +/- 4.74e-18];  l1 distance to exact solution <= [3.3512e-10 +/- 2.19e-15]
+[    2.6s] bound F_e(0) = [3.7728698 +/- 6.21e-8]
+[    2.6s] E_sq(alpha)  = [3.772869814144724283278855 +/- 1.11e-26]
+[    4.2s]     F_e: 100 cells, at s = 51.000
+[    4.3s] F_e: 23 node cells (min F'' >= [0.0002245 +/- 5.41e-9] at s=8.0), 114 other cells (min F >= [1.513e-7 +/- 2.97e-11] at s=7.9397)
+[    4.3s] tail F_e: sigma R >= [15.1068 +/- 4.81e-5], |Z''| <= [8.7475e-5 +/- 4.83e-10], kappa = [1.1716 +/- 2.72e-5]: F >= [17.699 +/- 2.71e-4] (s-m)^2 for s >= 60.0
+[    4.3s] F_e(s) >= [1.5127e-7 +/- 3.83e-13] * min(1, dist(s, N_e)^2) for all s >= 0
+[    5.0s]     F_o: 100 cells, at s = 49.500
+[    5.1s] F_o: 15 node cells (min F'' >= [0.0004119 +/- 1.90e-8] at s=5.0), 119 other cells (min F >= [8.049e-7 +/- 2.91e-11] at s=0.9082)
+[    5.1s] tail F_o: sigma R >= [0.417594 +/- 6.04e-8], |Z''| <= [8.6668e-5 +/- 1.36e-10], kappa = [1.0000 +/- 3e-10]: F >= [0.41755 +/- 6.06e-7] (s-m)^2 for s >= 60.0
+[    5.1s] F_o(s) >= [8.0487e-7 +/- 9.29e-13] * min(1, dist(s, N_o)^2) for all s >= 0
+[    6.4s]     F_h: 100 cells, at s = 39.000
+[    6.4s] F_h: 24 node cells (min F'' >= [3.324e-5 +/- 4.16e-9] at s=6.5), 134 other cells (min F >= [4.134e-9 +/- 3.77e-14] at s=18.5292)
+[    6.4s] tail F_h: sigma R >= [0.488039 +/- 1.22e-7], |Z''| <= [3.7937e-6 +/- 1.32e-11], kappa = [0.48246 +/- 9.67e-7]: F >= [0.23546 +/- 3.14e-6] (s-m)^2 for s >= 60.0
+[    6.4s] F_h(s) >= [4.1340e-9 +/- 3.77e-14] * min(1, dist(s, N_h)^2) for all s >= 0
+[    6.4s] alpha = 423/500: all sign conditions certified
+ALL CHECKS PASSED: the certificate inequalities hold for every alpha in [423/500, 423/500]
