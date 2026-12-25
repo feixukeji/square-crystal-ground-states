@@ -4,7 +4,7 @@ Xulei Sun
 
 **Two problems.** (A) The two-component lowest Landau level energy of rapidly rotating binary Bose-Einstein condensates, E = average of |u1|^4 + |u2|^4 + 2 alpha |u1 u2|^2. (B) The ground state of a classical bilayer Wigner crystal: point charges on two planes at distance d, with neutralising backgrounds (density one per layer).
 
-**Results.** In both problems two square lattices shifted by half a period are the unique minimisers among all periodic configurations, whatever the period lattice:
+**Results.** In both problems two square lattices shifted by half a period have the lowest energy per unit area among all periodic configurations, with arbitrary period lattice, and no other configuration attains this energy:
 
 - Theorem A: for alpha in [0.495, 0.846], including unequal average densities of the two components, attainment and the thermodynamic limit;
 - Theorem B: for d in [0.366, 0.5], including unequal particle numbers of the two layers and the thermodynamic limit;
@@ -78,6 +78,14 @@ The screened boxes (distance d, beta = kappa^2/(4 pi^2), kappa the inverse scree
 ## Lean formalisation
 
 See [lean/README.md](lean/README.md).
+
+## Changes in version 2
+
+- Section 7: the ambiguity function of a tempered state and the product used in Lemma 7.2 are defined explicitly as distributions, with the continuity needed for the approximation by Schwartz functions; the crystallisation argument for non-periodic limits of bilayer configurations is a separate statement (Lemma 7.6); the remark on the zeros in the good region is made precise.
+- Section 8: the compactness step in the proof of Theorem D (iii) is written out.
+- Section 9: Theorem 9.3 states in which sense the two densities of almost minimisers are in a fixed ratio; the proofs of Theorems 9.4 and 9.5 give more detail on the limit of zero screening and on the rate for square tori.
+
+The other theorems, the certificates and the Lean statements are unchanged.
 
 ## Licence
 

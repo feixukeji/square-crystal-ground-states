@@ -69,4 +69,4 @@ JOBS=8 scripts/full.sh      # checkers, soundness proofs, 136 numerical checks, 
 
 The steps can also be run separately: `scripts/prep.sh`, `scripts/sound.sh`, `scripts/cert.sh <Name>` for single checks (`scripts/checks.sh` lists them), `scripts/theorems.sh`.
 
-Approximate times on one core of an Intel Xeon Platinum 8562Y+: the proof modules take about 19 minutes; the 136 numerical checks take about 5.5 hours of processor time in total (Theorem A about 0.2, Theorem B about 5.3), the longest single check about 13 minutes. The checks are independent of each other and can be run in parallel.
+Approximate times on one core of an Intel Xeon Platinum 8562Y+: the proof modules take about 19 minutes; the 136 numerical checks take about 5.5 hours of processor time in total (Theorem A about 0.2, Theorem B about 5.3), the longest single check about 13 minutes. The checks are independent of each other and can be run in parallel. A complete run of `JOBS=3 scripts/full.sh` from a fresh copy of this folder took 1 hour 56 minutes; all 136 checks passed and the audit agrees with `audit_output.txt`.
